@@ -72,4 +72,5 @@ Rebuild with production env (wins over .env.local):
 
 Write-Host "OK: deploy-bundle ready (includes .next/BUILD_ID)"
 Write-Host "Upload entire folder, e.g.:"
-Write-Host '  scp -i $env:USERPROFILE\.ssh\afarm_deploy -r deploy-bundle ec2-user@13.207.119.202:/tmp/keshariya-fe-incoming'
+Write-Host '  scp -i $env:USERPROFILE\.ssh\afarm_deploy -r deploy-bundle ec2-user@13.207.119.202:/tmp/keshariya-fe-upload'
+Write-Host '  # On EC2: sudo rsync -a --delete /tmp/keshariya-fe-upload/deploy-bundle/ /srv/keshariya/keshariya-frontend-release/'

@@ -183,6 +183,8 @@ export default function EditProductPage() {
               price: c.price != null ? String(c.price) : '',
               mrp: c.mrp != null ? String(c.mrp) : '',
               stock: c.stock != null ? String(c.stock) : '',
+              weight_grams:
+                c.weight_grams != null ? String(c.weight_grams) : '',
             }))
           : [];
         setCombinations(loadedCombos);

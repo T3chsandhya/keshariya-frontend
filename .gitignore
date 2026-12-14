@@ -12,6 +12,7 @@
 
 # production
 /build
+/deploy-bundle
 
 # misc & OS
 .DS_Store

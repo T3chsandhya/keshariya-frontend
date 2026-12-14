@@ -462,7 +462,20 @@ function ProductDetailPageInner({ initialProduct, initialDefs, initialColor }) {
       return;
     }
     const { option, variantName, selections } = getSelectedVariantMeta();
-    addItem(product, { quantity: qty, option, variantName, selections });
+    const priced = resolveLinePricing(product, selections, { option });
+    const selectionsWithWeight = selections.map((s) => ({
+      ...s,
+      weight_grams:
+        priced.weight_grams != null
+          ? priced.weight_grams
+          : s.weight_grams ?? null,
+    }));
+    addItem(product, {
+      quantity: qty,
+      option,
+      variantName,
+      selections: selectionsWithWeight,
+    });
     toast.success(`${product.name} added to cart`);
     router.push('/cart');
   };

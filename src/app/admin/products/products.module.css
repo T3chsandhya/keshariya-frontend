@@ -1073,7 +1073,7 @@
 .comboTableHeader,
 .comboTableRow {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) 0.7fr 0.7fr 0.55fr;
+  grid-template-columns: minmax(0, 1.4fr) 0.65fr 0.65fr 0.5fr 0.55fr;
   gap: 10px;
   align-items: center;
   padding: 10px 12px;

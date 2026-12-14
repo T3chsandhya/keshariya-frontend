@@ -41,8 +41,9 @@ export default function VariantCombinationsPanel({
     <section className={styles.formSection}>
       <h2 className={styles.sectionTitle}>Pricing &amp; inventory (combinations)</h2>
       <p className={styles.sectionHint}>
-        With more than one variant (e.g. Type and Weight), set price, MRP, and stock for each
-        combination. Base product pricing and per-option prices above are ignored on the storefront.
+        With more than one variant (e.g. Type and Weight), set price, MRP, stock, and shipping
+        weight (grams) per combination. These values drive the storefront and checkout; base product
+        and per-option prices above are not used when combinations exist.
       </p>
 
       {combinations.length === 0 ? (
@@ -56,6 +57,7 @@ export default function VariantCombinationsPanel({
             <span>Price (₹)</span>
             <span>MRP (₹)</span>
             <span>Stock</span>
+            <span>Ship wt (g)</span>
           </div>
           {combinations.map((row, index) => (
             <div key={formatLabels(row.selections) || index} className={styles.comboTableRow}>
@@ -101,6 +103,22 @@ export default function VariantCombinationsPanel({
                   )
                 }
               />
+              <input
+                className={styles.formInput}
+                type="number"
+                min="0"
+                step="1"
+                title="Used for shipping quotes only — not shown to customers"
+                placeholder="250"
+                value={row.weight_grams}
+                onChange={(e) =>
+                  setCombinations((prev) =>
+                    prev.map((r, i) =>
+                      i === index ? { ...r, weight_grams: e.target.value } : r
+                    )
+                  )
+                }
+              />
             </div>
           ))}
         </div>
@@ -119,6 +137,7 @@ export function cleanCombinationsForPayload(combinations, parseNumber) {
       price: parseNumber(c.price, 0) ?? 0,
       mrp: parseNumber(c.mrp, 0) ?? 0,
       stock: parseNumber(c.stock, 0) ?? 0,
+      weight_grams: parseNumber(c.weight_grams, null),
     }))
     .filter(
       (c) =>

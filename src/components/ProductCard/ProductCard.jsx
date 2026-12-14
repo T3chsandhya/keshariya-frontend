@@ -55,7 +55,8 @@ export default function ProductCard({
   })();
   const cardPricing = useMemo(() => getProductCardPricing(product), [product]);
   const showFromPrice = cardPricing.from;
-  const showCombinationsCta = usesCombinationPricing(product);
+  const showCombinationsCta =
+    usesCombinationPricing(product) || (cardPricing.multiVariant && cardPricing.from);
   const hasDiscount =
     cardPricing.mrp != null && Number(cardPricing.mrp) > Number(cardPricing.price);
   const hasHoverImage = Boolean(hoverImage);

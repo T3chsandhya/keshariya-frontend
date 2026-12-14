@@ -11,15 +11,47 @@ export function variantDimensionCount(product) {
 }
 
 export function usesCombinationPricing(product) {
-  return variantDimensionCount(product) >= 2;
+  return (
+    variantDimensionCount(product) >= 2 &&
+    Array.isArray(product?.variant_combinations) &&
+    product.variant_combinations.length > 0
+  );
+}
+
+function normLabel(value) {
+  return (value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+/** Align option labels like "250 gm" with "250 g" for combination lookup. */
+function normOptionName(value) {
+  let s = normLabel(value);
+  s = s.replace(/\bgrams?\b/g, 'g');
+  s = s.replace(/\bkgs?\b/g, 'kg');
+  s = s.replace(/(\d)\s*g\b/g, '$1g');
+  s = s.replace(/(\d)\s*kg\b/g, '$1kg');
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function normVariantName(value) {
+  return normLabel(value);
 }
 
 function comboKeyFromSelections(selections) {
   return (selections || [])
-    .map((s) => `${(s.variant || '').trim().toLowerCase()}::${(s.option || '').trim().toLowerCase()}`)
-    .filter(Boolean)
+    .map((s) => `${normVariantName(s.variant)}::${normOptionName(s.option)}`)
+    .filter((part) => part !== '::')
     .sort()
     .join('|');
+}
+
+function selectionPairs(selections) {
+  const out = [];
+  for (const s of selections || []) {
+    const v = normVariantName(s.variant);
+    const o = normOptionName(s.option);
+    if (v && o) out.push([v, o]);
+  }
+  return out;
 }
 
 /**
@@ -31,10 +63,25 @@ export function findVariantCombination(product, selections) {
   if (!Array.isArray(combos) || !combos.length || !selections?.length) {
     return null;
   }
+
   const want = comboKeyFromSelections(selections);
-  return (
-    combos.find((c) => comboKeyFromSelections(c.selections || c.labels) === want) || null
+  const exact = combos.find(
+    (c) => comboKeyFromSelections(c.selections || c.labels) === want
   );
+  if (exact) return exact;
+
+  const currentPairs = selectionPairs(selections);
+  if (!currentPairs.length) return null;
+
+  for (const combo of combos) {
+    const comboPairs = selectionPairs(combo.selections || []);
+    if (comboPairs.length < 2) continue;
+    const matches = comboPairs.every(([cv, co]) =>
+      currentPairs.some(([pv, po]) => pv === cv && po === co)
+    );
+    if (matches) return combo;
+  }
+  return null;
 }
 
 /**
@@ -46,15 +93,15 @@ export function getProductCardPricing(product) {
     price: Number(product?.price),
     mrp: Number(product?.mrp),
     from: false,
-    multiVariant: dims >= 2,
+    multiVariant: usesCombinationPricing(product),
   };
 
   if (dims === 0 || Number.isNaN(base.price)) {
     return base;
   }
 
-  if (dims >= 2) {
-    const combos = product?.variant_combinations || [];
+  if (usesCombinationPricing(product)) {
+    const combos = product.variant_combinations || [];
     const prices = combos.map((c) => Number(c.price)).filter((n) => !Number.isNaN(n) && n >= 0);
     const mrps = combos.map((c) => Number(c.mrp)).filter((n) => !Number.isNaN(n) && n >= 0);
     if (prices.length) {
@@ -82,46 +129,61 @@ export function getProductCardPricing(product) {
 }
 
 /**
- * Resolve sell price / mrp / stock for current PDP or cart selections.
- * @param {object} product
- * @param {VariantSelection[]} selections
- * @param {{ option?: object }} [primary]
+ * Resolve sell price / mrp / stock / shipping weight for PDP or cart.
  */
 export function resolveLinePricing(product, selections = [], primary = {}) {
   const dims = variantDimensionCount(product);
   if (dims === 0) {
     return {
-      price: product?.price,
-      mrp: product?.mrp,
+      price: Number(product?.price),
+      mrp: Number(product?.mrp),
       stock: product?.stock ?? 0,
+      weight_grams: product?.weight ?? null,
     };
   }
 
-  if (dims >= 2) {
+  const combos = product?.variant_combinations;
+  if (dims >= 2 && Array.isArray(combos) && combos.length) {
     const combo = findVariantCombination(product, selections);
     if (combo) {
       return {
-        price: combo.price,
-        mrp: combo.mrp,
-        stock: combo.stock ?? 0,
+        price: Number(combo.price),
+        mrp: Number(combo.mrp),
+        stock: Number(combo.stock ?? 0),
+        weight_grams:
+          combo.weight_grams != null && combo.weight_grams !== ''
+            ? Number(combo.weight_grams)
+            : null,
         combination: combo,
       };
     }
+    return {
+      price: 0,
+      mrp: 0,
+      stock: 0,
+      weight_grams: null,
+      combinationMissing: true,
+    };
   }
 
   const option = primary?.option;
   if (option) {
     return {
-      price: option.price ?? product?.price,
-      mrp: option.mrp ?? product?.mrp,
-      stock: option.stock ?? product?.stock ?? 0,
+      price: Number(option.price ?? product?.price),
+      mrp: Number(option.mrp ?? product?.mrp),
+      stock: Number(option.stock ?? product?.stock ?? 0),
+      weight_grams:
+        option.weight != null && option.weight !== ''
+          ? Number(option.weight)
+          : null,
     };
   }
 
   return {
-    price: product?.price,
-    mrp: product?.mrp,
+    price: Number(product?.price),
+    mrp: Number(product?.mrp),
     stock: product?.stock ?? 0,
+    weight_grams: product?.weight ?? null,
   };
 }
 
@@ -151,6 +213,7 @@ export function buildCombinationMatrix(variants, existing = []) {
           price: prev?.price ?? '',
           mrp: prev?.mrp ?? '',
           stock: prev?.stock ?? '',
+          weight_grams: prev?.weight_grams ?? '',
         },
       ];
     }

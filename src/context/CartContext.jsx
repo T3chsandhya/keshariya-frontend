@@ -93,13 +93,11 @@ export function buildCartItem(
     [variantName, resolvedOption?.name].filter(Boolean).join(' · ') ||
     null;
 
-  const weightFromSels = sels.find((s) => s.weight_grams != null)?.weight_grams;
   const weight_grams =
-    weightFromSels != null
-      ? weightFromSels
-      : resolvedOption?.weight != null
-        ? Number(resolvedOption.weight)
-        : null;
+    priced.weight_grams != null
+      ? Number(priced.weight_grams)
+      : sels.find((s) => s.weight_grams != null)?.weight_grams ??
+        (resolvedOption?.weight != null ? Number(resolvedOption.weight) : null);
 
   return {
     id: `${product.id}-${optionId}`,
