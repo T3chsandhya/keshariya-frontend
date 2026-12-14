@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { resolveLinePricing } from '@/lib/productPricing';
 
 const CART_STORAGE_KEY = 'keshariya_tea_cart_v1';
 
@@ -71,8 +72,11 @@ export function buildCartItem(
       ? sels.map((s) => s.option_id ?? s.option ?? 'x').join('_')
       : resolvedOption?.id ?? resolvedOption?.name ?? 'default';
 
-  const price = resolvedOption?.price ?? product.price;
-  const mrp = resolvedOption?.mrp ?? product.mrp;
+  const priced = resolveLinePricing(product, sels, {
+    option: resolvedOption || primaryFromSels,
+  });
+  const price = priced.price ?? product.price;
+  const mrp = priced.mrp ?? product.mrp;
   const optionImages = Array.isArray(resolvedOption?.images)
     ? resolvedOption.images.filter(Boolean)
     : [];

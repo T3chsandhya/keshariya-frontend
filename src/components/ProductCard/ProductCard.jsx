@@ -9,6 +9,10 @@ import ColorSwatches, {
   resolveCardImages,
 } from '@/components/ColorSwatches/ColorSwatches';
 import cardStyles from './ProductCard.module.css';
+import {
+  getProductCardPricing,
+  usesCombinationPricing,
+} from '@/lib/productPricing';
 
 const resolveImageUrl = (url) => {
   if (!url) return null;
@@ -49,8 +53,11 @@ export default function ProductCard({
     }
     return base;
   })();
+  const cardPricing = useMemo(() => getProductCardPricing(product), [product]);
+  const showFromPrice = cardPricing.from;
+  const showCombinationsCta = usesCombinationPricing(product);
   const hasDiscount =
-    product.mrp != null && Number(product.mrp) > Number(product.price);
+    cardPricing.mrp != null && Number(cardPricing.mrp) > Number(cardPricing.price);
   const hasHoverImage = Boolean(hoverImage);
 
   const itemsWithSelection = swatches.map((s) => ({
@@ -72,7 +79,7 @@ export default function ProductCard({
 
   return (
     <article
-      className={`${styles.productCard} ${hasHoverImage ? styles.productCardHasHoverImg : ''} ${className}`.trim()}
+      className={`${styles.productCard} ${cardStyles.productCardRoot} ${hasHoverImage ? styles.productCardHasHoverImg : ''} ${className}`.trim()}
     >
       <div className={styles.productImageWrap}>
         <Link href={href} className={styles.productImageLink}>
@@ -120,15 +127,26 @@ export default function ProductCard({
           )}
           <h3 className={styles.productName}>{product.name}</h3>
           <div className={styles.productPricing}>
-            <span className={styles.productPrice}>{formatPrice(product.price)}</span>
+            {showFromPrice && (
+              <span className={cardStyles.fromLabel}>From</span>
+            )}
+            <span className={styles.productPrice}>
+              {formatPrice(cardPricing.price)}
+            </span>
             {hasDiscount && (
-              <span className={styles.productMrp}>{formatPrice(product.mrp)}</span>
+              <span className={styles.productMrp}>
+                {formatPrice(cardPricing.mrp)}
+              </span>
             )}
           </div>
         </Link>
 
         <div className={styles.productCardActions}>
-          {onAddToBag ? (
+          {showCombinationsCta ? (
+            <Link href={href} className={cardStyles.viewCombinationsBtn}>
+              View combinations
+            </Link>
+          ) : onAddToBag ? (
             <button
               type="button"
               className={styles.productBuyNowBtn}

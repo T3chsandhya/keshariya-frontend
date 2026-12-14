@@ -21,6 +21,7 @@ import ProductCard from '@/components/ProductCard/ProductCard';
 import PdpTrustIcons from '@/components/PdpTrustIcons/PdpTrustIcons';
 import styles from './pdp.module.css';
 import cardStyles from '@/app/home/home.module.css';
+import { resolveLinePricing } from '@/lib/productPricing';
 
 const resolveImageUrl = (url) => {
   if (!url) return null;
@@ -264,22 +265,42 @@ function ProductDetailPageInner({ initialProduct, initialDefs, initialColor }) {
     setActiveImage(0);
   }, [product, colorParam]);
 
-  const activeOption = useMemo(() => {
-    if (!product) return null;
-    const colorVariant = (product.variants || []).find((v) =>
-      /colou?r/i.test(v?.name || '')
-    );
-    if (colorVariant) {
-      const key = colorVariant.id ?? colorVariant.name;
-      if (selectedOptions[key]) return selectedOptions[key];
+  const variantMeta = useMemo(() => {
+    if (!product) {
+      return { option: null, variantName: null, selections: [] };
     }
-    const options = Object.values(selectedOptions);
-    return options.length ? options[options.length - 1] : null;
+    const variants = product.variants || [];
+    const selections = [];
+    variants.forEach((variant) => {
+      const key = variant.id ?? variant.name;
+      const option = selectedOptions[key] || variant.options?.[0] || null;
+      if (!option) return;
+      selections.push({
+        variant: variant.name || null,
+        option: option.name || null,
+        variant_id: variant.id ?? null,
+        option_id: option.id ?? null,
+      });
+    });
+    const colorVariant = variants.find((v) => /colou?r/i.test(v?.name || ''));
+    const primary = colorVariant || variants[0];
+    const variantKey = primary ? primary.id ?? primary.name : null;
+    const option = variantKey ? selectedOptions[variantKey] || primary?.options?.[0] : null;
+    return {
+      option,
+      variantName: primary?.name || null,
+      selections,
+    };
   }, [product, selectedOptions]);
 
-  const displayPrice = activeOption?.price ?? product?.price;
-  const displayMrp = activeOption?.mrp ?? product?.mrp;
-  const displayStock = activeOption?.stock ?? product?.stock ?? 0;
+  const linePricing = useMemo(
+    () => resolveLinePricing(product, variantMeta.selections, variantMeta),
+    [product, variantMeta]
+  );
+
+  const displayPrice = linePricing.price;
+  const displayMrp = linePricing.mrp;
+  const displayStock = linePricing.stock ?? 0;
   const inStock = Number(displayStock) > 0;
   const hasDiscount =
     displayMrp != null && Number(displayMrp) > Number(displayPrice);

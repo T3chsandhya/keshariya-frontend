@@ -1,0 +1,12 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart
+Disallow: /orders
+Disallow: /api/
+Disallow: /*?*sort=
+
+Host: https://keshariyatea.milega.online
+Sitemap: https://keshariyatea.milega.online/sitemap.xml

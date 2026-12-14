@@ -136,8 +136,12 @@
 
 .productGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.6vw, 22px);
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-items: center;
 }
 
 .productCard {
@@ -373,6 +377,7 @@
 @media (max-width: 1024px) {
   .productGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
   }
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -17,6 +17,9 @@ import ImageLibraryPicker from '@/components/ImageLibraryPicker/ImageLibraryPick
 import SortableImageThumbs from '@/components/SortableImageThumbs/SortableImageThumbs';
 import styles from '../../products.module.css';
 import SeoFields from '../../SeoFields';
+import VariantCombinationsPanel, {
+  cleanCombinationsForPayload,
+} from '../../VariantCombinationsPanel';
 
 const emptyOption = () => ({
   name: '',
@@ -71,6 +74,16 @@ export default function EditProductPage() {
   const [seoDescription, setSeoDescription] = useState('');
   const [productSlug, setProductSlug] = useState('');
   const [variants, setVariants] = useState([]);
+  const [combinations, setCombinations] = useState([]);
+  const variantDimCount = useMemo(() => {
+    return (variants || []).filter(
+      (v) =>
+        (v?.name || '').trim() &&
+        (v?.options || []).some((o) => (o?.name || '').trim())
+    ).length;
+  }, [variants]);
+  const usesComboPricing = variantDimCount >= 2;
+  const usesVariantOptionPricing = variantDimCount === 1;
   const [existingImages, setExistingImages] = useState([]);
   const [imageFiles, setImageFiles] = useState([]);
   const [imagePreviews, setImagePreviews] = useState([]);
@@ -164,6 +177,15 @@ export default function EditProductPage() {
           })),
         }));
         setVariants(loadedVariants);
+        const loadedCombos = Array.isArray(product.variant_combinations)
+          ? product.variant_combinations.map((c) => ({
+              selections: c.selections || [],
+              price: c.price != null ? String(c.price) : '',
+              mrp: c.mrp != null ? String(c.mrp) : '',
+              stock: c.stock != null ? String(c.stock) : '',
+            }))
+          : [];
+        setCombinations(loadedCombos);
 
         setExistingImages(
           (product.images || []).map((url) => ({
@@ -369,6 +391,9 @@ export default function EditProductPage() {
       is_active: isActive,
       metafields,
       variants: cleanedVariants,
+      variant_combinations: usesComboPricing
+        ? cleanCombinationsForPayload(combinations, parseNumber)
+        : [],
       colors: (colors || [])
         .filter((c) => c.hex)
         .map((c) => ({
@@ -387,13 +412,22 @@ export default function EditProductPage() {
       toast.error('Product name is required');
       return;
     }
-    if (price === '' || Number(price) < 0) {
-      toast.error('Selling price is required');
-      return;
+    if (!usesComboPricing && !usesVariantOptionPricing) {
+      if (price === '' || Number(price) < 0) {
+        toast.error('Selling price is required');
+        return;
+      }
+      if (mrp === '' || Number(mrp) < 0) {
+        toast.error('MRP is required');
+        return;
+      }
     }
-    if (mrp === '' || Number(mrp) < 0) {
-      toast.error('MRP is required');
-      return;
+    if (usesComboPricing) {
+      const rows = cleanCombinationsForPayload(combinations, parseNumber);
+      if (!rows.length) {
+        toast.error('Add variant options and set combination pricing');
+        return;
+      }
     }
     if (!categoryIds.length) {
       toast.error('Please select at least one category');
@@ -657,7 +691,9 @@ export default function EditProductPage() {
                             placeholder="e.g. 12 inch"
                           />
                         </div>
-                        <div className={styles.formGroup}>
+                        <div
+                          className={`${styles.formGroup} ${usesComboPricing ? styles.disabledField : ''}`}
+                        >
                           <label className={styles.formLabel}>Price</label>
                           <input
                             className={styles.formInput}
@@ -665,12 +701,15 @@ export default function EditProductPage() {
                             min="0"
                             step="0.01"
                             value={opt.price}
+                            disabled={usesComboPricing}
                             onChange={(e) =>
                               updateOption(vIndex, oIndex, { price: e.target.value })
                             }
                           />
                         </div>
-                        <div className={styles.formGroup}>
+                        <div
+                          className={`${styles.formGroup} ${usesComboPricing ? styles.disabledField : ''}`}
+                        >
                           <label className={styles.formLabel}>MRP</label>
                           <input
                             className={styles.formInput}
@@ -678,18 +717,22 @@ export default function EditProductPage() {
                             min="0"
                             step="0.01"
                             value={opt.mrp}
+                            disabled={usesComboPricing}
                             onChange={(e) =>
                               updateOption(vIndex, oIndex, { mrp: e.target.value })
                             }
                           />
                         </div>
-                        <div className={styles.formGroup}>
+                        <div
+                          className={`${styles.formGroup} ${usesComboPricing ? styles.disabledField : ''}`}
+                        >
                           <label className={styles.formLabel}>Stock</label>
                           <input
                             className={styles.formInput}
                             type="number"
                             min="0"
                             value={opt.stock}
+                            disabled={usesComboPricing}
                             onChange={(e) =>
                               updateOption(vIndex, oIndex, { stock: e.target.value })
                             }
@@ -838,14 +881,30 @@ export default function EditProductPage() {
             )}
           </section>
 
-          <section className={styles.formSection}>
+          <VariantCombinationsPanel
+            variants={variants}
+            combinations={combinations}
+            setCombinations={setCombinations}
+          />
+
+          <section
+            className={`${styles.formSection} ${
+              variantDimCount > 0 ? styles.disabledBlock : ''
+            }`}
+          >
             <h2 className={styles.sectionTitle}>Pricing</h2>
-            <p className={styles.sectionHint}>Base selling price and MRP for the product.</p>
+            <p className={styles.sectionHint}>
+              Base selling price and MRP for the product. Disabled when variant options or
+              combination pricing is in use.
+            </p>
 
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>
-                  Selling Price (₹) <span className={styles.required}>*</span>
+                  Selling Price (₹){' '}
+                  {variantDimCount === 0 ? (
+                    <span className={styles.required}>*</span>
+                  ) : null}
                 </label>
                 <div className={styles.priceInputWrap}>
                   <span className={styles.pricePrefix}>₹</span>
@@ -856,13 +915,17 @@ export default function EditProductPage() {
                     step="0.01"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    required
+                    required={variantDimCount === 0}
+                    disabled={variantDimCount > 0}
                   />
                 </div>
               </div>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>
-                  MRP (₹) <span className={styles.required}>*</span>
+                  MRP (₹){' '}
+                  {variantDimCount === 0 ? (
+                    <span className={styles.required}>*</span>
+                  ) : null}
                 </label>
                 <div className={styles.priceInputWrap}>
                   <span className={styles.pricePrefix}>₹</span>
@@ -873,7 +936,8 @@ export default function EditProductPage() {
                     step="0.01"
                     value={mrp}
                     onChange={(e) => setMrp(e.target.value)}
-                    required
+                    required={variantDimCount === 0}
+                    disabled={variantDimCount > 0}
                   />
                 </div>
               </div>
