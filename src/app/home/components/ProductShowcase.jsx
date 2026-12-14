@@ -16,30 +16,39 @@ const formatPrice = (value) => {
   return `₹${num.toLocaleString('en-IN')}`;
 };
 
-export default function ProductShowcase() {
+export default function ProductShowcase({ initialProducts = null }) {
   const router = useRouter();
   const { addItem } = useCart();
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const hasInitial = Array.isArray(initialProducts);
+  const [products, setProducts] = useState(() =>
+    hasInitial ? initialProducts : []
+  );
+  const [loading, setLoading] = useState(!hasInitial);
 
   useEffect(() => {
+    if (hasInitial) return undefined;
+
     let mounted = true;
 
     const load = async () => {
       try {
-        let items = [];
-        try {
-          const featured = await productService.getFeaturedProducts();
-          if (Array.isArray(featured) && featured.length > 0) {
-            items = featured;
-          }
-        } catch {
-          // fall through to all products
-        }
+        const [featuredResult, pageResult] = await Promise.allSettled([
+          productService.getFeaturedProducts(),
+          productService.getProducts({ page: 1, page_size: 8 }),
+        ]);
 
-        if (items.length === 0) {
-          const page = await productService.getProducts({ page: 1, page_size: 8 });
-          items = Array.isArray(page?.items) ? page.items : [];
+        let items = [];
+        if (
+          featuredResult.status === 'fulfilled' &&
+          Array.isArray(featuredResult.value) &&
+          featuredResult.value.length > 0
+        ) {
+          items = featuredResult.value;
+        } else if (
+          pageResult.status === 'fulfilled' &&
+          Array.isArray(pageResult.value?.items)
+        ) {
+          items = pageResult.value.items;
         }
 
         if (mounted) setProducts(items.slice(0, 8));
@@ -55,7 +64,7 @@ export default function ProductShowcase() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [hasInitial]);
 
   const handleAddToBag = (e, product) => {
     e.preventDefault();

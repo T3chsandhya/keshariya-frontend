@@ -25,14 +25,19 @@ const resolveImageUrl = (url) => {
   return `${baseUrl}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
-export default function CategoryShowcase() {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function CategoryShowcase({ initialCategories = null }) {
+  const hasInitial = Array.isArray(initialCategories);
+  const [categories, setCategories] = useState(() =>
+    hasInitial ? initialCategories : []
+  );
+  const [loading, setLoading] = useState(!hasInitial);
   const [pageCount, setPageCount] = useState(1);
   const [page, setPage] = useState(0);
   const railRef = useRef(null);
 
   useEffect(() => {
+    if (hasInitial) return undefined;
+
     let isMounted = true;
     const loadCategories = async () => {
       try {
@@ -51,7 +56,7 @@ export default function CategoryShowcase() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [hasInitial]);
 
   const updatePaging = useCallback(() => {
     const rail = railRef.current;
@@ -123,7 +128,13 @@ export default function CategoryShowcase() {
                       >
                         {img ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={img} alt="" className={railStyles.image} loading="lazy" />
+                          <img
+                            src={img}
+                            alt=""
+                            className={railStyles.image}
+                            loading={idx < 4 ? 'eager' : 'lazy'}
+                            decoding="async"
+                          />
                         ) : (
                           <Gem className={railStyles.fallbackIcon} strokeWidth={1.25} />
                         )}

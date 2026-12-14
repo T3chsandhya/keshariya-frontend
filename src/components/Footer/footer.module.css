@@ -250,6 +250,10 @@
     text-align: center;
   }
 
+  .brandCol .brandLogoLink {
+    --logo-h: clamp(88px, 13vw, 132px);
+  }
+
   .policyCol {
     grid-column: 3;
     grid-row: 1;

@@ -55,8 +55,7 @@ export default function ProductCard({
   })();
   const cardPricing = useMemo(() => getProductCardPricing(product), [product]);
   const showFromPrice = cardPricing.from;
-  const showCombinationsCta =
-    usesCombinationPricing(product) || (cardPricing.multiVariant && cardPricing.from);
+  const needsPdpForCombinations = usesCombinationPricing(product);
   const hasDiscount =
     cardPricing.mrp != null && Number(cardPricing.mrp) > Number(cardPricing.price);
   const hasHoverImage = Boolean(hoverImage);
@@ -76,6 +75,16 @@ export default function ProductCard({
     setActiveSwatch(item);
     const next = productColorHref(item);
     if (next) router.push(next);
+  };
+
+  const handleAddToCart = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (needsPdpForCombinations) {
+      router.push(href);
+      return;
+    }
+    onAddToBag?.(e, product, activeSwatch);
   };
 
   return (
@@ -143,15 +152,11 @@ export default function ProductCard({
         </Link>
 
         <div className={styles.productCardActions}>
-          {showCombinationsCta ? (
-            <Link href={href} className={cardStyles.viewCombinationsBtn}>
-              View combinations
-            </Link>
-          ) : onAddToBag ? (
+          {onAddToBag ? (
             <button
               type="button"
               className={styles.productBuyNowBtn}
-              onClick={(e) => onAddToBag(e, product, activeSwatch)}
+              onClick={handleAddToCart}
             >
               Add to Cart
             </button>

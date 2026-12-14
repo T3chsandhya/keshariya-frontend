@@ -1,13 +1,9 @@
+import { Suspense } from 'react';
 import styles from './home.module.css';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
-import {
-  HomeBanner,
-  CategoryShowcase,
-  ProductShowcase,
-  WhyChooseUs,
-  WhoWeAre,
-} from './components';
+import { HomeBanner, WhyChooseUs, WhoWeAre } from './components';
+import HomeCatalog, { HomeCatalogFallback } from './HomeCatalog';
 
 export default function HomeScreen() {
   return (
@@ -15,8 +11,9 @@ export default function HomeScreen() {
       <Header />
       <main className={styles.main}>
         <HomeBanner />
-        <CategoryShowcase />
-        <ProductShowcase />
+        <Suspense fallback={<HomeCatalogFallback />}>
+          <HomeCatalog />
+        </Suspense>
         <WhyChooseUs />
         <WhoWeAre />
       </main>
