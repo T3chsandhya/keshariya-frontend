@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import JsonLd from '@/components/Seo/JsonLd';
@@ -12,6 +11,7 @@ import {
   pageMetadata,
 } from '@/lib/seo';
 import ShopScreen from './components/ShopScreen';
+import { loadShopListing } from './loadShopListing';
 import styles from './shop.module.css';
 
 const SHOP_TITLE = `Shop Governor Tea & Premium Blends Online | ${BRAND_SHORT}`;
@@ -49,7 +49,10 @@ export async function generateMetadata({ searchParams }) {
 }
 
 export default async function ShopPage({ searchParams }) {
-  const { category } = await findCategory(searchParams);
+  const [{ category }, listing] = await Promise.all([
+    findCategory(searchParams),
+    loadShopListing(searchParams),
+  ]);
   const breadcrumbs = [
     { name: 'Home', path: '/' },
     { name: 'Shop', path: '/shop' },
@@ -63,20 +66,7 @@ export default async function ShopPage({ searchParams }) {
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs)} />
       <Header />
       <main className={styles.main}>
-        <Suspense
-          fallback={
-            <div className={styles.shopContent}>
-              <div className={styles.pageHeader}>
-                <div className={styles.pageHeading}>
-                  <h1 className={styles.sectionTitle}>SHOP</h1>
-                  <p className={styles.sectionSubtitle}>Loading collection…</p>
-                </div>
-              </div>
-            </div>
-          }
-        >
-          <ShopScreen />
-        </Suspense>
+        <ShopScreen initialListing={listing} />
       </main>
       <Footer />
     </div>

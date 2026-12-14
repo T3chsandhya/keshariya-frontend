@@ -76,3 +76,40 @@ export function getOrderStatusMeta(status) {
     }
   );
 }
+
+export function isShiprocketShipment(shipment) {
+  return Boolean(
+    shipment?.shiprocket_order_id &&
+      shipment.status !== 'failed' &&
+      shipment.status !== 'cancelled'
+  );
+}
+
+const SHIPMENT_STATUS_LABELS = {
+  sent_to_shiprocket: 'Sent to Shiprocket',
+  awb_assigned: 'AWB assigned',
+  created: 'Created in Shiprocket',
+  in_transit: 'In transit',
+  shipped: 'Shipped',
+  delivered: 'Delivered',
+  cancelled: 'Cancelled',
+  failed: 'Push failed',
+};
+
+export function formatShipmentStatusLabel(status) {
+  const key = String(status || '').toLowerCase();
+  if (SHIPMENT_STATUS_LABELS[key]) return SHIPMENT_STATUS_LABELS[key];
+  return key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) || '—';
+}
+
+/** Customer-facing short line from shipment (order_status still primary). */
+export function getCustomerTrackingHint(order) {
+  const shipment = order?.shipment;
+  if (!shipment?.awb_code && !shipment?.tracking_url) return null;
+  const status = formatShipmentStatusLabel(shipment.status);
+  return {
+    status,
+    awb: shipment.awb_code || null,
+    url: shipment.tracking_url || null,
+  };
+}

@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/Seo/JsonLd';
 import {
@@ -10,7 +11,7 @@ import {
 } from '@/lib/seo';
 import ProductDetailClient from './ProductDetailClient';
 
-async function loadProduct(slug) {
+const loadProduct = cache(async (slug) => {
   const [productRes, defsRes] = await Promise.all([
     fetchApi(`/products/${encodeURIComponent(slug)}`, { revalidate: 60 }),
     fetchApi('/metafields/', { revalidate: 300 }),
@@ -20,7 +21,7 @@ async function loadProduct(slug) {
     missing: productRes.status === 404,
     defs: Array.isArray(defsRes.data) ? defsRes.data : [],
   };
-}
+});
 
 export async function generateMetadata({ params }) {
   const { product, missing, defs } = await loadProduct(params.slug);

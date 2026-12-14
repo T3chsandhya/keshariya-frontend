@@ -15,6 +15,7 @@ import {
   resolveMediaUrl,
   getOrderItemColor,
   getOrderItemHref,
+  getCustomerTrackingHint,
   getOrderStatusMeta,
 } from '@/lib/orderDisplay';
 import styles from './account.module.css';
@@ -482,6 +483,7 @@ export default function AccountScreen() {
                     <ul className={styles.orderList}>
                       {orders.map((order) => {
                         const statusMeta = getOrderStatusMeta(order.order_status);
+                        const tracking = getCustomerTrackingHint(order);
                         return (
                           <li key={order.order_id || order.id} className={styles.orderItem}>
                             <div className={styles.orderTop}>
@@ -503,6 +505,18 @@ export default function AccountScreen() {
                               <span>{formatDate(order.created_at)}</span>
                               <span>{formatPrice(order.total)}</span>
                             </div>
+                            {tracking?.url && (
+                              <p className={styles.orderTracking}>
+                                {tracking.awb ? `AWB ${tracking.awb} · ` : ''}
+                                <a
+                                  href={tracking.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  Track shipment
+                                </a>
+                              </p>
+                            )}
                             {order.items?.length > 0 && (
                               <ul className={styles.orderLineList}>
                                 {order.items.map((item, idx) => {

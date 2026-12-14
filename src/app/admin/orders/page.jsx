@@ -13,6 +13,8 @@ import {
   ORDER_STATUS_META,
 } from '@/lib/orderDisplay';
 import DelhiveryShipping from './DelhiveryShipping';
+import ShiprocketShipping from './ShiprocketShipping';
+import OrderShippingCell from './OrderShippingCell';
 import productStyles from '../products/products.module.css';
 import styles from './orders.module.css';
 
@@ -117,10 +119,32 @@ export default function AdminOrdersPage() {
   }, [load]);
 
   const handleShipmentChange = useCallback((orderId, shipment) => {
+    const bumpStatus =
+      shipment?.shiprocket_order_id && shipment?.status === 'sent_to_shiprocket';
     setOrders((prev) =>
-      prev.map((o) => (o.order_id === orderId ? { ...o, shipment } : o))
+      prev.map((o) => {
+        if (o.order_id !== orderId) return o;
+        const next = { ...o, shipment };
+        if (
+          bumpStatus &&
+          ['pending', 'confirmed', ''].includes(String(o.order_status || '').toLowerCase())
+        ) {
+          next.order_status = 'processing';
+        }
+        return next;
+      })
     );
-    setSelected((prev) => (prev?.order_id === orderId ? { ...prev, shipment } : prev));
+    setSelected((prev) => {
+      if (prev?.order_id !== orderId) return prev;
+      const next = { ...prev, shipment };
+      if (
+        bumpStatus &&
+        ['pending', 'confirmed', ''].includes(String(prev.order_status || '').toLowerCase())
+      ) {
+        next.order_status = 'processing';
+      }
+      return next;
+    });
   }, []);
 
   const handleStatusChange = async (orderId, nextStatus) => {
@@ -223,7 +247,7 @@ export default function AdminOrdersPage() {
                       <StatusBadge status={order.order_status} />
                     </td>
                     <td className={productStyles.td}>
-                      <DelhiveryShipping
+                      <OrderShippingCell
                         order={order}
                         onShipmentChange={handleShipmentChange}
                         compact
@@ -301,6 +325,11 @@ export default function AdminOrdersPage() {
               </div>
 
               <h4 className={styles.detailLabel} style={{ marginTop: 20 }}>
+                Shipping · Shiprocket
+              </h4>
+              <ShiprocketShipping order={selected} onShipmentChange={handleShipmentChange} />
+
+              <h4 className={styles.detailLabel} style={{ marginTop: 16 }}>
                 Shipping · Delhivery One
               </h4>
               <DelhiveryShipping order={selected} onShipmentChange={handleShipmentChange} />

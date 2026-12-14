@@ -13,6 +13,7 @@ import {
   getProductCardPricing,
   usesCombinationPricing,
 } from '@/lib/productPricing';
+import { useNavigationProgress } from '@/components/NavigationProgress/NavigationProgress';
 
 const resolveImageUrl = (url) => {
   if (!url) return null;
@@ -32,6 +33,7 @@ export default function ProductCard({
   className = '',
 }) {
   const router = useRouter();
+  const { startNavigation } = useNavigationProgress();
   const swatches = useMemo(() => buildColorSwatchItems(product), [product]);
   const defaultSwatch = swatches.find((s) => s.is_current) || swatches[0] || null;
   const [activeSwatch, setActiveSwatch] = useState(defaultSwatch);
@@ -71,16 +73,24 @@ export default function ProductCard({
         : s.is_current,
   }));
 
+  const prefetchHref = () => {
+    if (href.startsWith('/')) router.prefetch(href);
+  };
+
   const goToSwatch = (item) => {
     setActiveSwatch(item);
     const next = productColorHref(item);
-    if (next) router.push(next);
+    if (next) {
+      startNavigation();
+      router.push(next);
+    }
   };
 
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();
     if (needsPdpForCombinations) {
+      startNavigation();
       router.push(href);
       return;
     }
@@ -92,7 +102,13 @@ export default function ProductCard({
       className={`${styles.productCard} ${cardStyles.productCardRoot} ${hasHoverImage ? styles.productCardHasHoverImg : ''} ${className}`.trim()}
     >
       <div className={styles.productImageWrap}>
-        <Link href={href} className={styles.productImageLink}>
+        <Link
+          href={href}
+          prefetch
+          className={styles.productImageLink}
+          onMouseEnter={prefetchHref}
+          onFocus={prefetchHref}
+        >
           {primaryImage ? (
             <>
               <img
@@ -131,7 +147,13 @@ export default function ProductCard({
       </div>
 
       <div className={styles.productBody}>
-        <Link href={href} className={styles.productInfoLink}>
+        <Link
+          href={href}
+          prefetch
+          className={styles.productInfoLink}
+          onMouseEnter={prefetchHref}
+          onFocus={prefetchHref}
+        >
           {product.category && (
             <span className={styles.productCategory}>{product.category}</span>
           )}

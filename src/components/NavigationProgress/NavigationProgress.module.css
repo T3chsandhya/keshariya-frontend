@@ -1,0 +1,27 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--brand-gold, #c9a227) 0%,
+    var(--primary, #6d2525) 50%,
+    var(--brand-gold, #c9a227) 100%
+  );
+  background-size: 200% 100%;
+  animation: navProgress 0.9s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(109, 37, 37, 0.35);
+}
+
+@keyframes navProgress {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}

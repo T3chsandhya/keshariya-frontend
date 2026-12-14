@@ -1,26 +1,16 @@
-import { BRAND_SHORT, COLLECTIVE_NAME, HOME_TITLE, fetchApi } from '@/lib/seo';
-import { resolveBannerUrl } from '@/lib/banners';
+import { HOME_TITLE } from '@/lib/seo';
+import { loadHomeBannerSlides } from '../bannerData';
 import BannerSlider from './BannerSlider';
 import styles from './banner.module.css';
 
-async function getSlides(device) {
-  const { data } = await fetchApi(`/banners/?device=${device}`, { revalidate: 30 });
-  if (!Array.isArray(data)) return [];
-  return data
-    .filter((slide) => slide.image_url)
-    .map((slide) => ({
-      id: slide.id,
-      src: resolveBannerUrl(slide.image_url),
-      alt: slide.title || `${COLLECTIVE_NAME} – premium tea from ${BRAND_SHORT}`,
-      href: slide.link_url || '',
-    }));
-}
-
-export default async function HomeBanner() {
-  const [desktopSlides, mobileSlides] = await Promise.all([
-    getSlides('desktop'),
-    getSlides('mobile'),
-  ]);
+export default async function HomeBanner({ desktopSlides, mobileSlides } = {}) {
+  let desktop = desktopSlides;
+  let mobile = mobileSlides;
+  if (!Array.isArray(desktop) || !Array.isArray(mobile)) {
+    const loaded = await loadHomeBannerSlides();
+    desktop = loaded.desktopSlides;
+    mobile = loaded.mobileSlides;
+  }
 
   return (
     <section className={styles.banner} aria-labelledby="home-banner-heading">
@@ -28,10 +18,10 @@ export default async function HomeBanner() {
         {HOME_TITLE}
       </h1>
       <div className={styles.desktopOnly}>
-        <BannerSlider slides={desktopSlides} device="desktop" />
+        <BannerSlider slides={desktop} device="desktop" />
       </div>
       <div className={styles.mobileOnly}>
-        <BannerSlider slides={mobileSlides} device="mobile" />
+        <BannerSlider slides={mobile} device="mobile" />
       </div>
     </section>
   );

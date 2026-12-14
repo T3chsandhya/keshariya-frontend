@@ -349,6 +349,19 @@
   white-space: nowrap;
 }
 
+.orderTracking {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.orderTracking a {
+  color: var(--primary, #6d2525);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .orderMeta {
   margin-top: 4px;
   font-size: 0.85rem;

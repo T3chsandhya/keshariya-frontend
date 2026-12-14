@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useNavigationProgress } from '@/components/NavigationProgress/NavigationProgress';
 import { SlidersHorizontal, ChevronDown } from 'lucide-react';
 import productService from '@/lib/services/products';
 import { useCart } from '@/context/CartContext';
@@ -22,20 +23,28 @@ const formatPrice = (value) => {
   return `₹${num.toLocaleString('en-IN')}`;
 };
 
-export default function ShopScreen() {
+export default function ShopScreen({ initialListing = null }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { addItem } = useCart();
+  const { startNavigation } = useNavigationProgress();
 
-  const [categories, setCategories] = useState([]);
-  const [products, setProducts] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const listingKey = initialListing?.key ?? '';
+  const hydratedKeyRef = useRef(listingKey);
+
+  const [categories, setCategories] = useState(() => initialListing?.categories ?? []);
+  const [products, setProducts] = useState(() => initialListing?.products ?? []);
+  const [total, setTotal] = useState(() => initialListing?.total ?? 0);
+  const [loading, setLoading] = useState(!initialListing);
   const [categorySlug, setCategorySlug] = useState(
-    searchParams.get('category') || ''
+    () => initialListing?.categorySlug ?? (searchParams.get('category') || '')
   );
-  const [sort, setSort] = useState(searchParams.get('sort') || 'newest');
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [sort, setSort] = useState(
+    () => initialListing?.sort ?? (searchParams.get('sort') || 'newest')
+  );
+  const [searchQuery, setSearchQuery] = useState(
+    () => initialListing?.searchQuery ?? (searchParams.get('q') || '')
+  );
 
   useEffect(() => {
     const fromUrl = searchParams.get('category') || '';
@@ -45,25 +54,6 @@ export default function ShopScreen() {
     setSort(sortFromUrl);
     setSearchQuery(qFromUrl);
   }, [searchParams]);
-
-  useEffect(() => {
-    let mounted = true;
-    productService
-      .getCategories()
-      .then((data) => {
-        if (!mounted) return;
-        const list = Array.isArray(data)
-          ? data.filter((c) => c.is_active !== false && !c.is_reels)
-          : [];
-        setCategories(list);
-      })
-      .catch(() => {
-        if (mounted) setCategories([]);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const syncUrl = useCallback(
     (nextCategory, nextSort, nextQ = searchQuery) => {
@@ -101,8 +91,13 @@ export default function ShopScreen() {
   }, [categorySlug, sort, searchQuery]);
 
   useEffect(() => {
+    const paramsKey = `${categorySlug}|${sort}|${searchQuery.trim()}`;
+    if (hydratedKeyRef.current === paramsKey) {
+      hydratedKeyRef.current = '';
+      return;
+    }
     loadProducts();
-  }, [loadProducts]);
+  }, [loadProducts, categorySlug, sort, searchQuery]);
 
   const selectedCategoryName = useMemo(() => {
     if (!categorySlug) return 'All Products';
@@ -119,6 +114,7 @@ export default function ShopScreen() {
     e.stopPropagation();
     addItem(product, { quantity: 1 });
     toast.success(`${product.name} added to cart`);
+    startNavigation();
     router.push('/cart');
   };
 

@@ -7,6 +7,7 @@ import { ArrowRight } from 'lucide-react';
 import productService from '@/lib/services/products';
 import { useCart } from '@/context/CartContext';
 import toast from 'react-hot-toast';
+import { useNavigationProgress } from '@/components/NavigationProgress/NavigationProgress';
 import ProductCard from '@/components/ProductCard/ProductCard';
 import styles from '../home.module.css';
 
@@ -19,6 +20,7 @@ const formatPrice = (value) => {
 export default function ProductShowcase({ initialProducts = null }) {
   const router = useRouter();
   const { addItem } = useCart();
+  const { startNavigation } = useNavigationProgress();
   const hasInitial = Array.isArray(initialProducts);
   const [products, setProducts] = useState(() =>
     hasInitial ? initialProducts : []
@@ -71,6 +73,7 @@ export default function ProductShowcase({ initialProducts = null }) {
     e.stopPropagation();
     addItem(product, { quantity: 1 });
     toast.success(`${product.name} added to cart`);
+    startNavigation();
     router.push('/cart');
   };
 

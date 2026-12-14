@@ -18,6 +18,10 @@ import {
 const GOOGLE_FONTS =
   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap';
 
+const API_ORIGIN = (
+  process.env.NEXT_PUBLIC_API_URL || 'https://api.keshariyatea.milega.online'
+).replace(/\/+$/, '');
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -64,6 +68,8 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="/apple-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="preconnect" href={API_ORIGIN} crossOrigin="" />
+        <link rel="dns-prefetch" href={API_ORIGIN} />
         <link href={GOOGLE_FONTS} rel="stylesheet" />
       </head>
       <body>
