@@ -40,15 +40,19 @@
   touch-action: manipulation;
 }
 
-.swatch:hover {
+.swatch:hover:not(.swatchActive) {
   transform: scale(1.08);
 }
 
 .swatchActive {
   box-shadow:
     0 0 0 2px #ffffff,
-    0 0 0 3.5px #000000;
+    0 0 0 3.5px var(--heading-color);
   cursor: default;
+}
+
+.swatchActive:hover {
+  transform: none;
 }
 
 .md .swatch {

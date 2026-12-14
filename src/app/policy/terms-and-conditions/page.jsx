@@ -2,11 +2,23 @@ import styles from './terms.module.css';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import PageHeroBanner from '@/components/PageHeroBanner/PageHeroBanner';
-import { BRAND, BRAND_SHORT, CONTACT, SITE_URL, pageMetadata } from '@/lib/seo';
+import {
+  BRAND,
+  BRAND_MARKETING_NAME,
+  BRAND_SHORT,
+  COLLECTIVE_NAME,
+  CONTACT,
+  CONTACT_ADDRESS_DISPLAY,
+  POLICY_LAST_UPDATED,
+  SITE_URL,
+  SUPPORT_HOURS,
+  TAGLINE_PURE,
+  pageMetadata,
+} from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: `Terms & Conditions | ${BRAND_SHORT}`,
-  description: `Read the terms and conditions governing your use of the ${BRAND_SHORT} website and purchases.`,
+  description: `Terms for shopping ${COLLECTIVE_NAME} and tea products from ${BRAND_MARKETING_NAME} online.`,
   path: '/policy/terms-and-conditions',
 });
 
@@ -17,73 +29,131 @@ export default function TermsAndConditionsPage() {
       <PageHeroBanner
         variant="simple"
         title="Terms & Conditions"
-        subtitle="Last updated: November 2026"
+        subtitle={`Last updated: ${POLICY_LAST_UPDATED}`}
         backLabel="Back to Home"
         backHref="/"
       />
 
       <main className={styles.main}>
         <div className={styles.content}>
+          <p className={styles.paragraph}>
+            These Terms and Conditions apply to purchases made from <strong>{BRAND}</strong> (
+            {BRAND_MARKETING_NAME}), including our {COLLECTIVE_NAME} line and other tea products
+            packed and manufactured at our facility in Solapur, Maharashtra. {TAGLINE_PURE}
+          </p>
+
           <h2 className={styles.sectionHeading}>1. Acceptance of Terms</h2>
           <p className={styles.paragraph}>
-            By accessing, browsing, or purchasing from the {BRAND_SHORT} website ({SITE_URL.replace(/^https?:\/\//, '')}), you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions. If you do not agree to these terms, please refrain from using our website or services.
+            By accessing, browsing, or purchasing from the {BRAND_SHORT} website (
+            {SITE_URL.replace(/^https?:\/\//, '')}), you acknowledge that you have read, understood,
+            and agree to be bound by these Terms and Conditions. If you do not agree, please refrain
+            from using our website or services.
           </p>
 
           <h2 className={styles.sectionHeading}>2. Eligibility</h2>
           <p className={styles.paragraph}>
-            You must be at least 18 years of age to make a purchase on our website. By placing an order, you represent and warrant that you meet this age requirement and that all information you provide is accurate and complete.
+            You must be at least 18 years of age to make a purchase on our website. By placing an
+            order, you represent that you meet this requirement and that all information you provide
+            is accurate and complete.
           </p>
 
           <h2 className={styles.sectionHeading}>3. Account Responsibilities</h2>
           <p className={styles.paragraph}>
-            If you create an account on our website, you are responsible for maintaining the confidentiality of your login credentials. You agree to notify us immediately of any unauthorised access to your account. {BRAND_SHORT} is not liable for any loss or damage arising from your failure to safeguard your account information.
+            If you create an account, you are responsible for safeguarding your login credentials
+            and for activity under your account. Notify us promptly of any unauthorised access.{' '}
+            {BRAND_SHORT} is not liable for loss arising from failure to protect your account.
           </p>
 
-          <h2 className={styles.sectionHeading}>4. Products & Pricing</h2>
+          <h2 className={styles.sectionHeading}>4. Products, Food Safety & Pricing</h2>
           <p className={styles.paragraph}>
-            We make every effort to display product descriptions, images, and pricing as accurately as possible. Handcrafted items may show natural variation in colour, size, and finish. All prices are listed in Indian Rupees (₹) and are inclusive of applicable taxes unless stated otherwise.
+            We sell packaged tea and related food products. We make every effort to display
+            descriptions, images, weights, and pricing accurately. Natural variation in leaf
+            appearance or liquor colour between batches is normal while quality standards are
+            maintained through professional tasting and evaluation.
           </p>
           <p className={styles.paragraph}>
-            {BRAND} reserves the right to modify product pricing, discontinue products, or correct any errors at any time without prior notice. In the event of a pricing error after your order has been placed, we will notify you and offer the option to proceed at the correct price or cancel the order.
+            All prices are in Indian Rupees (₹) and include applicable taxes unless stated
+            otherwise. {BRAND} may correct pricing errors, modify prices, or discontinue products
+            without prior notice. If a pricing error affects a confirmed order, we will contact you
+            to proceed at the correct price or cancel with a full refund.
           </p>
+          {CONTACT.fssai ? (
+            <p className={styles.paragraph}>
+              Our operations are conducted under FSSAI licence number{' '}
+              <strong>{CONTACT.fssai}</strong>. Product labels on each pack remain the authoritative
+              source for ingredients, net quantity, and manufacturer details.
+            </p>
+          ) : null}
 
           <h2 className={styles.sectionHeading}>5. Orders & Cancellations</h2>
           <p className={styles.paragraph}>
-            Placing an order on our website constitutes an offer to purchase. We reserve the right to accept or decline your order at our sole discretion. Orders may be cancelled if the product is out of stock, payment cannot be verified, or if we detect suspicious or fraudulent activity.
-          </p>
-          <p className={styles.paragraph}>
-            You may cancel an order before it has been dispatched by contacting our support team. Once an order is shipped, it cannot be cancelled but may be returned as per our Return & Refund Policy.
+            Placing an order is an offer to purchase. We may accept or decline orders at our
+            discretion—for example, if stock is unavailable, payment cannot be verified, or fraud is
+            suspected. You may cancel before dispatch by contacting us during {SUPPORT_HOURS}. After
+            shipment, cancellation is not possible; see our Returns &amp; Refunds Policy.
           </p>
 
           <h2 className={styles.sectionHeading}>6. Payment Terms</h2>
           <p className={styles.paragraph}>
-            All payments are processed through secure, PCI-DSS compliant payment gateways. We accept credit/debit cards, UPI, net banking, and Cash on Delivery where available. Full payment must be received before dispatch for prepaid orders. {BRAND_SHORT} does not store your card or banking details on its servers.
+            Payments are processed through secure, RBI-compliant payment gateways. We accept
+            credit/debit cards, UPI, net banking, and Cash on Delivery where available. Prepaid
+            orders are dispatched after successful payment. {BRAND_SHORT} does not store your full
+            card or banking credentials.
           </p>
 
           <h2 className={styles.sectionHeading}>7. Intellectual Property</h2>
           <p className={styles.paragraph}>
-            All content on this website — including text, graphics, logos, images, product photographs, and software — is the property of {BRAND} and is protected by applicable intellectual property laws. Traditional designs remain the cultural heritage of the artisan communities we work with. You may not reproduce, distribute, or create derivative works from any content without our prior written consent.
+            All website content—including text, logos, product photography, packaging artwork, and
+            software—is owned by or licensed to {BRAND} and protected under applicable intellectual
+            property laws. {COLLECTIVE_NAME} and related marks are our brand assets. You may not
+            copy, reproduce, or use our content without prior written permission.
           </p>
 
           <h2 className={styles.sectionHeading}>8. Limitation of Liability</h2>
           <p className={styles.paragraph}>
-            To the fullest extent permitted by law, {BRAND_SHORT} shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of our website or products. Our total liability for any claim related to a purchase shall not exceed the purchase price of the product in question.
+            To the fullest extent permitted by law, {BRAND_SHORT} is not liable for indirect,
+            incidental, or consequential damages arising from use of our website or products. Our
+            total liability for a purchase-related claim shall not exceed the amount you paid for
+            that order.
           </p>
 
           <h2 className={styles.sectionHeading}>9. Governing Law & Jurisdiction</h2>
           <p className={styles.paragraph}>
-            These Terms and Conditions are governed by and construed in accordance with the laws of India. Any disputes arising out of or in connection with these terms shall be subject to the exclusive jurisdiction of the courts in Malkangiri, Odisha, India.
+            These terms are governed by the laws of India. Courts at Solapur, Maharashtra shall have
+            exclusive jurisdiction over disputes connected with these terms or your purchases from
+            us, subject to applicable consumer protection laws.
           </p>
 
           <h2 className={styles.sectionHeading}>10. Contact Information</h2>
           <p className={styles.paragraph}>
-            For any questions or concerns regarding these Terms and Conditions, please reach out to us:
+            For questions about these Terms, or for feedback and complaints about our tea products:
           </p>
           <ul className={styles.list}>
-            <li><strong>Email:</strong> {CONTACT.email}</li>
-            <li><strong>Phone:</strong> {CONTACT.phone}</li>
-            <li><strong>Address:</strong> {CONTACT.address}</li>
-            {CONTACT.gstin ? <li><strong>GST:</strong> {CONTACT.gstin}</li> : null}
+            <li>
+              <strong>Business name:</strong> {BRAND} ({BRAND_MARKETING_NAME})
+            </li>
+            <li>
+              <strong>Email:</strong> {CONTACT.email}
+            </li>
+            <li>
+              <strong>Phone:</strong> {CONTACT.phone}
+            </li>
+            <li>
+              <strong>Address:</strong> {CONTACT_ADDRESS_DISPLAY}
+            </li>
+            {CONTACT.fssai ? (
+              <li>
+                <strong>FSSAI Lic. No.:</strong> {CONTACT.fssai}
+              </li>
+            ) : null}
+            {CONTACT.gstin ? (
+              <li>
+                <strong>GSTIN:</strong> {CONTACT.gstin}
+              </li>
+            ) : null}
+            <li>
+              <strong>Hours:</strong> {SUPPORT_HOURS}
+            </li>
           </ul>
         </div>
       </main>

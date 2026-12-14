@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { ArrowLeft } from 'lucide-react';
+import Image from 'next/image';
 import authService from '@/lib/services/auth';
+import { LOGO_SRC } from '@/lib/assets';
+import { BRAND_MARKETING_NAME, BRAND_SHORT, TAGLINE } from '@/lib/seo';
 import styles from './login.module.css';
 
 const OTP_LENGTH = 4;
@@ -195,14 +198,25 @@ export default function CustomerLoginScreen() {
 
   const brandBlock = (
     <div className={styles.brandInner}>
-      <p className={styles.brandTitle}>Bonda Beadworks</p>
+      <Link href="/" className={styles.brandLogoLink} aria-label={`${BRAND_SHORT} home`}>
+        <Image
+          src={LOGO_SRC}
+          alt=""
+          width={512}
+          height={512}
+          className={styles.brandLogo}
+          unoptimized
+          priority
+        />
+      </Link>
+      <p className={styles.brandTitle}>{BRAND_SHORT}</p>
       <div className={styles.collectiveRow}>
         <span className={styles.collectiveLine} aria-hidden="true" />
-        <span className={styles.collectiveLabel}>Collective</span>
+        <span className={styles.collectiveLabel}>{BRAND_MARKETING_NAME}</span>
         <span className={styles.collectiveLine} aria-hidden="true" />
       </div>
-      <div className={styles.beadDivider} aria-hidden="true" />
-      <p className={styles.brandTagline}>Crafted by Tradition, Worn by the World</p>
+      <div className={styles.brandDivider} aria-hidden="true" />
+      <p className={styles.brandTagline}>{TAGLINE}</p>
     </div>
   );
 

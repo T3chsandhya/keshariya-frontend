@@ -2,7 +2,7 @@
 
 import styles from '@/app/admin/products/products.module.css';
 
-const emptyColor = () => ({ name: '', hex: '#5c3d2e' });
+const emptyColor = () => ({ name: '', hex: '#6d2525' });
 
 /** Product-level color editor (solid or multicolor). */
 export default function ProductColorEditor({ colors = [], onChangeColors }) {
@@ -34,7 +34,7 @@ export default function ProductColorEditor({ colors = [], onChangeColors }) {
             <input
               type="color"
               className={styles.colorCircle}
-              value={c.hex || '#5c3d2e'}
+              value={c.hex || '#6d2525'}
               onChange={(e) => updateColor(index, { hex: e.target.value })}
               aria-label={`Color ${index + 1}`}
             />

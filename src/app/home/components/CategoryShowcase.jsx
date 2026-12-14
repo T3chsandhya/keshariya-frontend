@@ -8,14 +8,14 @@ import styles from '../home.module.css';
 import railStyles from './categoryRail.module.css';
 
 const CIRCLE_COLORS = [
-  '#fdecec', // rose
-  '#e6f2fc', // sky
-  '#e8f6ec', // mint
-  '#fff4d9', // butter
-  '#efe9fb', // lavender
-  '#e3f6f4', // aqua
-  '#fdeee4', // peach
-  '#edf0f5', // mist
+  '#fff8e7',
+  '#f5e6c8',
+  '#ebe4cf',
+  '#e8edd8',
+  '#faf3e0',
+  '#f0ddb0',
+  '#dde8c4',
+  '#f7ecd6',
 ];
 
 const resolveImageUrl = (url) => {
@@ -88,7 +88,7 @@ export default function CategoryShowcase() {
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>SHOP BY COLLECTION</h2>
         <div className={styles.sectionTitleRow}>
-          <p className={styles.sectionSubtitle}>Discover Bonda beadwork & tribal handicrafts</p>
+          <p className={styles.sectionSubtitle}>Explore Governor Tea and our premium collections</p>
           <Link href="/shop" className={styles.sectionLink}>
             View All <ArrowRight size={16} />
           </Link>

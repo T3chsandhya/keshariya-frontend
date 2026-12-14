@@ -1,32 +1,53 @@
 :root {
-  /* Brand Colors */
-  --primary: #000000;
-  --primary-hover: #222222;
-  --primary-light: #faf6f1;
-  --accent: #5c3d2e;
-  --accent-hover: #4a2c17;
-  --accent-subtle: #f0ebe6;
-  --gold: #6b4226;
-  
+  /* Governor Tea — maroon, gold, olive green */
+  --brand-maroon: #6d2525;
+  --brand-maroon-deep: #5a1e1e;
+  --brand-maroon-rich: #7a2828;
+  --brand-maroon-light: #943838;
+  /* Legacy token names (now maroon shades) */
+  --brand-brown: var(--brand-maroon-light);
+  --brand-brown-deep: var(--brand-maroon-deep);
+  --brand-brown-rich: var(--brand-maroon-rich);
+  --brand-gold: #e8b923;
+  --brand-gold-bright: #ffd54f;
+  --brand-gold-cream: #f5deb3;
+  --brand-gold-soft: #fff8e7;
+  --brand-green: #556b2f;
+  --brand-green-hover: #465826;
+  --brand-green-deep: #3d4f22;
+
+  /* Mapped tokens */
+  --primary: var(--brand-green);
+  --primary-hover: var(--brand-green-hover);
+  --primary-light: var(--brand-gold-soft);
+  --accent: var(--brand-maroon);
+  --accent-hover: var(--brand-maroon-deep);
+  --accent-subtle: #f5e8e8;
+  --gold: var(--brand-gold);
+  --footer-bg: var(--brand-maroon-rich);
+  --header-bg: #ffffff;
+  --cta: var(--brand-green);
+  --cta-hover: var(--brand-green-hover);
+
   /* Background & Surface */
   --background: #ffffff;
   --surface: #ffffff;
-  /* Light warm tint from Bonda banner (alternate sections) */
-  --surface-subtle: #fcf9f6;
-  --surface-muted: #f8f4ef;
+  --surface-subtle: var(--brand-gold-soft);
+  --surface-muted: #faf3e0;
   --surface-card: #ffffff;
-  
+
   /* Borders */
-  --border: #e2e8f0;
-  --border-light: #e8ddd2;
-  --border-hover: #cbd5e1;
-  --border-focus: #000000;
+  --border: #e8dfc8;
+  --border-light: #ead9b8;
+  --border-hover: #d4c4a0;
+  --border-focus: var(--brand-maroon);
   
   /* Typography */
-  --text-main: #000000;
+  --text-main: #2a1414;
   --text-muted: #64748b;
   --text-subtle: #94a3b8;
   --text-inverse: #ffffff;
+  --heading-color: var(--footer-bg);
   
   /* Feedback */
   --danger: #ef4444;
@@ -39,13 +60,14 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-full: 9999px;
+  --button-radius: var(--radius-sm);
   
   /* Shadows */
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
   --shadow-md: 0 6px 12px -2px rgba(0, 0, 0, 0.08), 0 3px 6px -3px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 16px 32px -4px rgba(0, 0, 0, 0.1), 0 6px 12px -6px rgba(0, 0, 0, 0.05);
-  --shadow-glow: 0 0 25px rgba(217, 119, 6, 0.15);
+  --shadow-glow: 0 0 25px rgba(232, 185, 35, 0.22);
   
   /* Standard Responsive Container Boundaries */
   --container-sm: 640px;
@@ -61,7 +83,7 @@
   --section-space-mobile: 56px;
   --section-space-y: clamp(var(--section-space-mobile), 6vw, 90px);
   /* Home page sections alternate white / very light warm cream */
-  --section-alt-bg: #fcf9f6;
+  --section-alt-bg: var(--brand-gold-soft);
   
   /* Typography Scale — fluid on desktop, fixed on mobile */
   --font-family-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -126,6 +148,7 @@ h1, h2, h3, h4, h5, h6,
   font-family: var(--font-family-heading);
   font-weight: 400;
   letter-spacing: -0.01em;
+  color: var(--heading-color);
 }
 
 .fontSans,
@@ -147,10 +170,33 @@ button,
 a[class*='Btn'],
 button[class*='Btn'],
 a[class*='Button'],
-button[class*='Button'] {
+button[class*='Button'],
+a[class*='_btn_'] {
   cursor: pointer;
-  border-radius: 0 !important;
+  border-radius: var(--button-radius) !important;
   font-family: inherit;
+}
+
+/* Icon pills, carousel dots, swatches — keep circular/square per control */
+button[class*='dot'],
+button[class*='Dot'],
+button[class*='arrow'],
+button[class*='Arrow'],
+button[class*='hamburger'],
+button[class*='Hamburger'],
+button[class*='iconBtn'],
+button[class*='IconBtn'],
+button[class*='MapBtn'],
+button[class*='creditBtn'],
+button[class*='CreditBtn'],
+button[class*='searchIconBtn'],
+button[class*='SearchIconBtn'],
+button[class*='qtyBtn'],
+button[class*='QtyBtn'],
+button[class*='colorSwatch'],
+button[class*='ColorSwatch'],
+[class*='colorSwatch'] {
+  border-radius: var(--radius-full) !important;
 }
 
 input, select, textarea {

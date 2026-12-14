@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { LOGO_SRC } from '@/lib/assets';
 import styles from './pagehero.module.css';
 
 const IMAGE_SIZES = '(max-width: 900px) 50vw, 380px';
@@ -21,7 +22,7 @@ export default function PageHeroBanner({
         <>
           <div className={styles.heroBg} aria-hidden="true" />
           <Image
-            src="/assets/logo.png"
+            src={LOGO_SRC}
             alt=""
             width={400}
             height={400}

@@ -9,6 +9,8 @@ const LEGACY_TOKEN = 'token';
 
 export const authService = {
   async adminLogin(username, password) {
+    Cookies.remove(ADMIN_TOKEN);
+    Cookies.remove(LEGACY_TOKEN);
     const data = await apiClient.post('/admin/login', { username, password });
     if (data?.access_token) {
       Cookies.set(ADMIN_TOKEN, data.access_token, { expires: 7 });

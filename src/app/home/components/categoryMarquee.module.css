@@ -81,7 +81,7 @@
 .fallback {
   width: 58%;
   height: 58%;
-  color: rgba(74, 44, 23, 0.45);
+  color: rgba(109, 37, 37, 0.45);
   transition: color 0.35s ease, filter 0.35s ease;
 }
 
@@ -104,7 +104,7 @@
   font-size: var(--text-body);
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--accent-hover, #4a2c17);
+  color: var(--accent-hover, var(--brand-maroon-deep));
   text-shadow: none;
 }
 
@@ -118,8 +118,8 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffffff;
-  background: var(--accent-hover, #4a2c17);
-  border: 1px solid var(--accent-hover, #4a2c17);
+  background: var(--accent-hover, var(--brand-maroon-deep));
+  border: 1px solid var(--accent-hover, var(--brand-maroon-deep));
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -137,11 +137,11 @@
 
 .itemActive .image {
   opacity: 1;
-  filter: drop-shadow(0 4px 12px rgba(74, 44, 23, 0.12));
+  filter: drop-shadow(0 4px 12px rgba(109, 37, 37, 0.12));
 }
 
 .itemActive .fallback {
-  color: var(--accent, #5c3d2e);
+  color: var(--accent, var(--brand-maroon));
   filter: drop-shadow(0 0 1px rgba(196, 164, 132, 0.8));
 }
 
@@ -160,11 +160,11 @@
 
   .item:hover .image {
     opacity: 1;
-    filter: drop-shadow(0 4px 12px rgba(74, 44, 23, 0.12));
+    filter: drop-shadow(0 4px 12px rgba(109, 37, 37, 0.12));
   }
 
   .item:hover .fallback {
-    color: var(--accent, #5c3d2e);
+    color: var(--accent, var(--brand-maroon));
     filter: drop-shadow(0 0 1px rgba(196, 164, 132, 0.8));
   }
 
@@ -177,8 +177,8 @@
   }
 
   .item:hover .shop {
-    background: var(--accent, #5c3d2e);
-    border-color: var(--accent, #5c3d2e);
+    background: var(--accent, var(--brand-maroon));
+    border-color: var(--accent, var(--brand-maroon));
   }
 }
 

@@ -29,7 +29,7 @@ export default function CartPage() {
             <p className={styles.loadingText}>Loading cart…</p>
           </div>
         </main>
-        <Footer />
+        <Footer showCta={false} />
       </div>
     );
   }
@@ -156,7 +156,7 @@ export default function CartPage() {
           )}
         </div>
       </main>
-      <Footer />
+      <Footer showCta={false} />
     </div>
   );
 }

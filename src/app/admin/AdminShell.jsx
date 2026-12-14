@@ -250,7 +250,7 @@ export default function AdminShell({ children }) {
         }`}
       >
           <div className={styles.brandRow}>
-            {!(collapsed && !isMobile) && <div className={styles.brand}>Amakund Admin</div>}
+            {!(collapsed && !isMobile) && <div className={styles.brand}>Keshariya Admin</div>}
             <button
               className={styles.collapseBtn}
               onClick={() => setCollapsed((c) => !c)}

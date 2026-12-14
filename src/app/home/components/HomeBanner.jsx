@@ -1,4 +1,4 @@
-import { COLLECTIVE_NAME, HOME_TITLE, fetchApi } from '@/lib/seo';
+import { BRAND_SHORT, COLLECTIVE_NAME, HOME_TITLE, fetchApi } from '@/lib/seo';
 import { resolveBannerUrl } from '@/lib/banners';
 import BannerSlider from './BannerSlider';
 import styles from './banner.module.css';
@@ -11,7 +11,7 @@ async function getSlides(device) {
     .map((slide) => ({
       id: slide.id,
       src: resolveBannerUrl(slide.image_url),
-      alt: slide.title || `${COLLECTIVE_NAME} – tribal beadwork from Odisha`,
+      alt: slide.title || `${COLLECTIVE_NAME} – premium tea from ${BRAND_SHORT}`,
       href: slide.link_url || '',
     }));
 }

@@ -391,7 +391,7 @@ export default function CategoriesAdminPage() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Necklaces, Bangles, Beaded Accessories"
+                    placeholder="e.g. Loose Tea, Tea Bags, Governor Tea, Gift Packs"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className={styles.formInput}

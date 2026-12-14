@@ -15,7 +15,7 @@
   background: transparent;
   color: #ffffff;
   padding: 16px 44px;
-  border-radius: 0;
+  border-radius: var(--button-radius);
   font-weight: 700;
   font-size: var(--text-body);
   letter-spacing: 0.08em;
@@ -78,7 +78,7 @@
 .trustTitle {
   font-size: var(--text-body);
   font-weight: 600;
-  color: var(--text-main);
+  color: var(--heading-color);
   margin-bottom: 2px;
 }
 
@@ -138,7 +138,7 @@
 .sectionTitle {
   font-size: var(--text-h2);
   font-weight: 400;
-  color: var(--text-main);
+  color: var(--heading-color);
   letter-spacing: -0.01em;
   line-height: 1.15;
   margin: 0;
@@ -157,7 +157,7 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  color: #5c3d2e;
+  color: var(--accent);
   font-weight: 600;
   font-size: var(--text-body);
   display: inline-flex;
@@ -223,7 +223,7 @@
 .productCard:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(92, 61, 46, 0.28);
+  border-color: rgba(109, 37, 37, 0.28);
 }
 
 .productImageWrap {
@@ -310,11 +310,12 @@
 .productBuyNowBtn {
   flex: 1;
   width: 100%;
-  border: 1.5px solid #000000;
-  background: #000000;
+  border: 1.5px solid var(--cta);
+  background: var(--cta);
   color: #ffffff;
   padding: 0 12px;
   height: 38px;
+  border-radius: var(--button-radius);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -327,7 +328,7 @@
 }
 
 .productBuyNowBtn:hover {
-  background: #222222;
+  background: var(--cta-hover);
   color: #ffffff;
 }
 
@@ -338,16 +339,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #000000;
+  border-radius: var(--button-radius);
+  border: 1.5px solid var(--accent);
   background: #ffffff;
-  color: #000000;
+  color: var(--accent);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
   box-sizing: border-box;
 }
 
 .productCartBtn:hover {
-  background: #000000;
+  background: var(--cta);
+  border-color: var(--cta);
   color: #ffffff;
 }
 
@@ -431,6 +434,7 @@
   padding-top: var(--section-space-y);
   padding-bottom: 0;
   overflow: hidden;
+  background: #f3f6f9;
 }
 
 .principlesList {
@@ -445,44 +449,37 @@
 
 .principleItem {
   position: relative;
-  padding: clamp(24px, 2.8vw, 36px) clamp(18px, 2vw, 28px) clamp(26px, 3vw, 36px);
+  padding: clamp(22px, 2.5vw, 28px) clamp(16px, 1.8vw, 22px) clamp(24px, 2.8vw, 28px);
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.principleNum {
-  position: absolute;
-  top: 16px;
-  left: 18px;
-  font-family: var(--font-family-heading);
-  font-size: var(--text-micro);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  line-height: 1;
-}
-
 .principleIcon {
-  width: clamp(110px, 10vw, 140px);
-  aspect-ratio: 1;
+  flex-shrink: 0;
   margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  box-shadow: none;
   transition: transform 0.35s ease;
 }
 
-.principleIcon img {
-  width: 100%;
-  height: 100%;
+.principleIconImg {
+  width: clamp(76px, 9vw, 96px);
+  height: clamp(76px, 9vw, 96px);
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+  display: block;
 }
 
 @media (hover: hover) {
@@ -492,26 +489,28 @@
   }
 
   .principleItem:hover .principleIcon {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
 .principleTitle {
   font-family: var(--font-family-heading);
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-  font-weight: 500;
-  color: var(--text-main);
+  font-size: clamp(1.05rem, 1.15vw, 1.2rem);
+  font-weight: 600;
+  color: var(--heading-color);
   margin: 0;
-  letter-spacing: 0.02em;
-  line-height: 1.15;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
 }
 
 .principleDesc {
   margin: 0;
-  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
-  color: var(--text-muted);
+  font-family: var(--font-family-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #94a3b8;
   line-height: 1.55;
-  max-width: 30ch;
+  max-width: 26ch;
 }
 
 /* ================= WHO WE ARE ================= */
@@ -532,6 +531,49 @@
   width: 100%;
   max-width: 440px;
   justify-self: center;
+}
+
+.aboutLogoPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.5vw, 20px);
+  padding: clamp(28px, 6vw, 48px) clamp(20px, 4vw, 32px) clamp(24px, 5vw, 36px);
+  background: linear-gradient(165deg, #faf6f0 0%, #f0e8dc 45%, #e8dfd2 100%);
+  border: 1px solid rgba(109, 37, 37, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 20px 44px rgba(109, 37, 37, 0.14);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.aboutLogoImage {
+  width: 100%;
+  height: auto;
+  max-width: min(100%, 320px);
+  object-fit: contain;
+  display: block;
+}
+
+.aboutLogoCaption {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.15em;
+  font-family: var(--font-family-heading);
+  font-size: clamp(0.75rem, 1.35vw, 0.9375rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  color: var(--heading-color);
+  text-transform: uppercase;
+}
+
+.aboutLogoCaptionLine {
+  display: block;
 }
 
 .aboutContent {
@@ -570,7 +612,8 @@
   height: 48px;
   padding: 0 28px;
   min-width: 170px;
-  border: 1.5px solid #000000;
+  border-radius: var(--button-radius);
+  border: 1.5px solid var(--accent);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -580,22 +623,24 @@
 }
 
 .aboutBtnPrimary {
-  background: #000000;
+  border-color: var(--cta);
+  background: var(--cta);
   color: #ffffff;
 }
 
 .aboutBtnPrimary:hover {
-  background: #222222;
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
   color: #ffffff;
 }
 
 .aboutBtnSecondary {
   background: transparent;
-  color: #000000;
+  color: var(--accent);
 }
 
 .aboutBtnSecondary:hover {
-  background: #000000;
+  background: var(--accent);
   color: #ffffff;
 }
 
@@ -688,9 +733,9 @@
     left: 12px;
   }
 
-  .principleIcon {
-    width: 88px;
-    margin-bottom: 4px;
+  .principleIconImg {
+    width: 84px;
+    height: 84px;
   }
 
   .principleDesc {

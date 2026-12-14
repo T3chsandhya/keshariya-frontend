@@ -1,37 +1,38 @@
 import Image from 'next/image';
-import { BRAND_SHORT, COLLECTIVE_NAME } from '@/lib/seo';
+import { TAGLINE_PURE, BRAND_SHORT } from '@/lib/seo';
+import { WHY_US_ICONS } from '@/lib/assets';
 import styles from '../home.module.css';
 
 const PRINCIPLES = [
   {
-    num: '01',
-    title: 'Heritage',
-    desc: 'Every piece reflects Bonda tribal identity and generations of traditional beadwork artistry.',
-    icon: '/images/trust/heritage.png',
+    id: 'qualityLeaves',
+    title: 'Quality Selection',
+    desc: 'Leaves chosen for natural colour, aroma, and strength.',
+    image: WHY_US_ICONS.qualityTea,
   },
   {
-    num: '02',
-    title: 'Artisans',
-    desc: 'Handcrafted by skilled indigenous artisans using authentic techniques from Malkangiri, Odisha.',
-    icon: '/images/trust/artisans.png',
+    id: 'expertBlending',
+    title: 'Expert Blending',
+    desc: 'Every blend refined through professional tea tasting.',
+    image: WHY_US_ICONS.blending,
   },
   {
-    num: '03',
-    title: 'Livelihoods',
-    desc: 'Your purchase supports sustainable rural livelihoods and helps preserve tribal art forms.',
-    icon: '/images/trust/livelihoods.png',
+    id: 'pureTea',
+    title: 'Pure & Natural',
+    desc: TAGLINE_PURE,
+    image: WHY_US_ICONS.pure,
   },
   {
-    num: '04',
-    title: 'Uniqueness',
-    desc: 'Distinct, high-quality creations — crafted by tradition and made to be worn and cherished worldwide.',
-    icon: '/images/trust/uniqueness.png',
+    id: 'trustedLegacy',
+    title: '35+ Years Legacy',
+    desc: 'Family expertise, from selection to your cup.',
+    image: WHY_US_ICONS.years,
   },
 ];
 
 export default function WhyChooseUs({
   title = `WHY ${BRAND_SHORT.toUpperCase()}`,
-  subtitle = COLLECTIVE_NAME,
+  subtitle = 'Tea you can trust in every cup',
 }) {
   return (
     <section className={`${styles.section} ${styles.featuresSection}`}>
@@ -42,12 +43,16 @@ export default function WhyChooseUs({
 
       <ul className={styles.principlesList}>
         {PRINCIPLES.map((item) => (
-          <li key={item.num} className={styles.principleItem}>
-            <span className={styles.principleNum} aria-hidden="true">
-              {item.num}
-            </span>
+          <li key={item.id} className={styles.principleItem}>
             <div className={styles.principleIcon}>
-              <Image src={item.icon} alt="" width={400} height={400} sizes="(max-width: 768px) 96px, 140px" />
+              <Image
+                src={item.image}
+                alt=""
+                width={128}
+                height={128}
+                className={styles.principleIconImg}
+                unoptimized
+              />
             </div>
             <h3 className={styles.principleTitle}>{item.title}</h3>
             <p className={styles.principleDesc}>{item.desc}</p>

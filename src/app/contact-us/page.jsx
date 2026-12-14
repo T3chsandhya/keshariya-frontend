@@ -2,17 +2,28 @@ import styles from './contact.module.css';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import PageHeroBanner from '@/components/PageHeroBanner/PageHeroBanner';
-import { Mail, Phone, Clock, MapPin } from 'lucide-react';
-import { BRAND, BRAND_SHORT, CONTACT, pageMetadata } from '@/lib/seo';
+import { Mail, Phone, Clock, MapPin, ShieldCheck } from 'lucide-react';
+import {
+  BRAND,
+  BRAND_MARKETING_NAME,
+  BRAND_SHORT,
+  COLLECTIVE_NAME,
+  CONTACT,
+  CONTACT_ADDRESS_DISPLAY,
+  SUPPORT_HOURS,
+  TAGLINE,
+  TAGLINE_PURE,
+  pageMetadata,
+} from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: `Contact Us | ${BRAND_SHORT} – Malkangiri, Odisha`,
-  description:
-    'Contact Amakund Producer Company Limited for orders, wholesale enquiries, or product questions. Call, WhatsApp, email, or visit us in Khairput, Malkangiri.',
+  title: `Contact Us | ${BRAND_SHORT}`,
+  description: `Contact ${BRAND} in Solapur for feedback, orders, and bulk enquiries. Call ${CONTACT.phone}, email ${CONTACT.email}, or visit our manufacturing address.`,
   path: '/contact-us',
 });
 
 const phoneHref = `tel:+${CONTACT.whatsapp}`;
+const whatsappHref = CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp}` : phoneHref;
 
 const contactInfo = [
   {
@@ -20,29 +31,40 @@ const contactInfo = [
     label: 'Email',
     value: CONTACT.email,
     href: `mailto:${CONTACT.email}`,
-    extra: 'We typically respond within 24–48 hours',
+    extra: 'Feedback, complaints, orders and wholesale — we typically reply within 24–48 hours',
   },
   {
     icon: Phone,
-    label: 'Call / WhatsApp',
+    label: 'Mobile (Call / WhatsApp)',
     value: CONTACT.phone,
-    href: phoneHref,
-    extra: 'Orders, bulk enquiries and support',
+    href: whatsappHref,
+    external: true,
+    extra: 'For feedback, complaints, orders and bulk enquiries',
   },
   {
     icon: Clock,
     label: 'Operating Hours',
-    value: 'Mon – Sat: 10:00 AM – 6:00 PM IST',
-    extra: 'Timings may vary on local holidays',
+    value: SUPPORT_HOURS,
+    extra: 'Timings may vary on public holidays',
   },
   {
     icon: MapPin,
-    label: 'Store Address',
+    label: 'Packed & manufactured by',
     value: BRAND,
     href: CONTACT.mapsUrl,
-    extra: CONTACT.address,
+    extra: CONTACT_ADDRESS_DISPLAY,
     external: true,
   },
+  ...(CONTACT.fssai
+    ? [
+        {
+          icon: ShieldCheck,
+          label: 'FSSAI Licence',
+          value: CONTACT.fssai,
+          extra: 'Food Safety and Standards Authority of India',
+        },
+      ]
+    : []),
 ];
 
 export default function ContactUsPage() {
@@ -52,14 +74,27 @@ export default function ContactUsPage() {
       <PageHeroBanner
         variant="simple"
         title="Contact Us"
-        subtitle="Reach out for orders, collaborations, or questions about our Bonda beadwork."
+        subtitle={`${BRAND_MARKETING_NAME} — ${COLLECTIVE_NAME} and quality-assured tea blends.`}
       />
 
       <main className={styles.main}>
+        <section className={styles.introSection}>
+          <p className={styles.introText}>
+            <strong>{BRAND_MARKETING_NAME}</strong> has spent over 35 years selecting quality tea
+            leaves and blending {COLLECTIVE_NAME} for households across India. {TAGLINE}{' '}
+            <strong>{TAGLINE_PURE}</strong>
+          </p>
+          <p className={styles.introText}>
+            For feedback or complaints, reach us on <strong>{CONTACT.phone}</strong> or{' '}
+            <strong>{CONTACT.email}</strong>. We are happy to help with online orders, bulk and
+            wholesale enquiries, or questions about our tea.
+          </p>
+        </section>
+
         <section className={styles.infoSection}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>GET IN TOUCH</h2>
-            <p className={styles.sectionSubtitle}>Ways to Reach Us</p>
+            <p className={styles.sectionSubtitle}>Ways to reach {BRAND}</p>
           </div>
           <div className={styles.infoGrid}>
             {contactInfo.map((item) => {
@@ -93,7 +128,7 @@ export default function ContactUsPage() {
         <section className={styles.formSection}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>SEND US A MESSAGE</h2>
-            <p className={styles.sectionSubtitle}>Let Us Know</p>
+            <p className={styles.sectionSubtitle}>We read every message</p>
           </div>
 
           <div className={styles.formCard}>
@@ -141,7 +176,7 @@ export default function ContactUsPage() {
                   <input
                     id="contact-subject"
                     type="text"
-                    placeholder="Order, wholesale, or general enquiry"
+                    placeholder="Order, feedback, bulk enquiry"
                     className={styles.input}
                   />
                 </div>
@@ -152,7 +187,7 @@ export default function ContactUsPage() {
                 </label>
                 <textarea
                   id="contact-message"
-                  placeholder="How can we help you today?"
+                  placeholder="Share your feedback, question, or order details"
                   className={styles.textarea}
                 />
               </div>

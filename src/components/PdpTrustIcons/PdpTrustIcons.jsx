@@ -79,8 +79,8 @@ function IconAuthenticCraft() {
 const ITEMS = [
   { id: 'secure', label: 'Secure Payment', Icon: IconSecurePayment },
   { id: 'delivery', label: 'Fast Delivery', Icon: IconFastDelivery },
-  { id: 'artisans', label: 'Artisan Support', Icon: IconArtisanSupport },
-  { id: 'authentic', label: 'Authentic Craft', Icon: IconAuthenticCraft },
+  { id: 'artisans', label: 'Quality Assured', Icon: IconArtisanSupport },
+  { id: 'authentic', label: 'Pure Tea', Icon: IconAuthenticCraft },
 ];
 
 export default function PdpTrustIcons({ className = '' }) {

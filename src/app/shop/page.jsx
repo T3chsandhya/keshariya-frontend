@@ -3,6 +3,7 @@ import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import JsonLd from '@/components/Seo/JsonLd';
 import {
+  BRAND,
   BRAND_SHORT,
   COLLECTIVE_NAME,
   buildBreadcrumbJsonLd,
@@ -10,12 +11,11 @@ import {
   fetchApi,
   pageMetadata,
 } from '@/lib/seo';
-import CategoryMarquee from '@/app/home/components/CategoryMarquee';
 import ShopScreen from './components/ShopScreen';
 import styles from './shop.module.css';
 
-const SHOP_TITLE = `Shop Bonda Beadwork & Tribal Handicrafts Online | ${BRAND_SHORT}`;
-const SHOP_DESCRIPTION = `Browse handcrafted bead jewellery and tribal crafts from ${COLLECTIVE_NAME} in Malkangiri, Odisha. Pan-India delivery. Secure checkout and COD where available.`;
+const SHOP_TITLE = `Shop Governor Tea & Premium Blends Online | ${BRAND_SHORT}`;
+const SHOP_DESCRIPTION = `Browse pure, quality-assured tea from ${BRAND} — ${COLLECTIVE_NAME} and carefully selected blends. Pan-India delivery. Secure checkout and COD where available.`;
 
 async function findCategory(searchParams) {
   const slug = typeof searchParams?.category === 'string' ? searchParams.category.trim() : '';
@@ -78,7 +78,6 @@ export default async function ShopPage({ searchParams }) {
           <ShopScreen />
         </Suspense>
       </main>
-      <CategoryMarquee />
       <Footer />
     </div>
   );

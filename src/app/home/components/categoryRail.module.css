@@ -29,7 +29,7 @@
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: #000000;
+  color: var(--accent);
   scroll-snap-align: start;
 }
 
@@ -57,14 +57,14 @@
 }
 
 .item:focus-visible .circle {
-  box-shadow: 0 0 0 2px #5c3d2e, 0 10px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 2px var(--brand-maroon), 0 10px 24px rgba(0, 0, 0, 0.12);
   transform: translateY(-3px);
 }
 
 /* Hover effects only for real pointers on desktop; on touch screens a tap would leave them stuck */
 @media (hover: hover) and (min-width: 769px) {
   .item:hover .circle {
-    box-shadow: 0 0 0 2px #5c3d2e, 0 10px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 0 0 2px var(--brand-maroon), 0 10px 24px rgba(0, 0, 0, 0.12);
     transform: translateY(-3px);
   }
 
@@ -73,7 +73,7 @@
   }
 
   .item:hover .name {
-    color: #5c3d2e;
+    color: var(--brand-maroon);
   }
 }
 
@@ -89,7 +89,7 @@
 .fallbackIcon {
   width: 42%;
   height: 42%;
-  color: #5c3d2e;
+  color: var(--brand-maroon);
   opacity: 0.85;
 }
 
@@ -123,14 +123,14 @@
   border: none;
   border-radius: 999px !important;
   background: #ffffff;
-  color: #000000;
+  color: var(--accent);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .arrow:hover {
-  background: #000000;
+  background: var(--cta);
   color: #ffffff;
 }
 
@@ -153,7 +153,7 @@
 
 .dotActive {
   width: 24px;
-  background: #000000;
+  background: var(--cta);
 }
 
 /* ================= SKELETON ================= */

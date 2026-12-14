@@ -24,7 +24,7 @@ const emptyOption = () => ({
   mrp: '',
   stock: '0',
   weight: '',
-  hex: '#5c3d2e',
+  hex: '#6d2525',
   colors: [],
   image_url: '',
   images: [],
@@ -587,7 +587,7 @@ export default function AddProductPage() {
                           <input
                             type="color"
                             className={styles.colorCircle}
-                            value={opt.hex || '#5c3d2e'}
+                            value={opt.hex || '#6d2525'}
                             onChange={(e) =>
                               updateOption(vIndex, oIndex, {
                                 hex: e.target.value,

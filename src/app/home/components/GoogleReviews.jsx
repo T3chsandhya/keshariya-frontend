@@ -71,8 +71,7 @@ export default async function GoogleReviews() {
             </>
           ) : (
             <p className={styles.basedOn}>
-              Your review helps others discover authentic Bonda beadwork and support our artisans in
-              Malkangiri.
+              Your review helps others discover pure, quality-assured tea from Keshariya Tea Company.
             </p>
           )}
           <div className={styles.actions}>

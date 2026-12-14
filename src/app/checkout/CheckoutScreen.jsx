@@ -451,18 +451,19 @@ export default function CheckoutScreen() {
     router.push(orderId ? `/orders?order=${orderId}&payment=cod` : '/orders?payment=cod');
   };
 
-  const handlePlaceOrder = async (e) => {
-    e?.preventDefault?.();
+  const placeOrderWithMethod = async (method) => {
     if (!validate() || submitting) return;
 
-    if (paymentMethod === 'prepaid' && !paymentConfig?.configured) {
+    if (method === 'prepaid' && !paymentConfig?.configured) {
       toast.error('Online payment is not configured yet. Please choose Cash on Delivery.');
       return;
     }
 
+    setPaymentMethod(method);
+
     try {
       setSubmitting(true);
-      if (paymentMethod === 'cod') {
+      if (method === 'cod') {
         await handleCodOrder();
       } else {
         await handleOnlinePay();
@@ -473,6 +474,54 @@ export default function CheckoutScreen() {
     }
   };
 
+  const handlePlaceOrder = async (e) => {
+    e?.preventDefault?.();
+    await placeOrderWithMethod(paymentMethod);
+  };
+
+  const renderPaymentMethodOptions = () => (
+    <div className={styles.payOptions}>
+      <label
+        className={`${styles.payOption} ${
+          paymentMethod === 'prepaid' ? styles.payOptionActive : ''
+        }`}
+      >
+        <input
+          type="radio"
+          name="paymentMethod"
+          checked={paymentMethod === 'prepaid'}
+          onChange={() => setPaymentMethod('prepaid')}
+        />
+        <span>
+          <strong>Pay Online</strong>
+          <small>
+            {paymentConfig?.configured
+              ? `Secure payment via ${
+                  paymentConfig.provider === 'razorpay' ? 'Razorpay' : 'PayU'
+                }`
+              : 'Online gateway not configured yet'}
+          </small>
+        </span>
+      </label>
+      <label
+        className={`${styles.payOption} ${
+          paymentMethod === 'cod' ? styles.payOptionActive : ''
+        }`}
+      >
+        <input
+          type="radio"
+          name="paymentMethod"
+          checked={paymentMethod === 'cod'}
+          onChange={() => setPaymentMethod('cod')}
+        />
+        <span>
+          <strong>Cash on Delivery</strong>
+          <small>Pay when your order arrives</small>
+        </span>
+      </label>
+    </div>
+  );
+
   if (!hydrated || !authChecked) {
     return (
       <div className={styles.page}>
@@ -482,7 +531,7 @@ export default function CheckoutScreen() {
             <p className={styles.loadingText}>Preparing checkout…</p>
           </div>
         </main>
-        <Footer />
+        <Footer showCta={false} />
       </div>
     );
   }
@@ -504,7 +553,7 @@ export default function CheckoutScreen() {
             </div>
           </div>
         </main>
-        <Footer />
+        <Footer showCta={false} />
       </div>
     );
   }
@@ -513,7 +562,7 @@ export default function CheckoutScreen() {
     <div className={styles.page}>
       <Header />
       <main className={styles.main}>
-        <div className={styles.inner}>
+        <div className={`${styles.inner} ${step === 4 ? styles.innerStepPayment : ''}`}>
           <div className={styles.sectionHeader}>
             <h1 className={styles.sectionTitle}>CHECKOUT</h1>
             <p className={styles.sectionSubtitle}>
@@ -521,7 +570,9 @@ export default function CheckoutScreen() {
             </p>
           </div>
 
-          <div className={styles.layout}>
+          <div
+            className={`${styles.layout} ${step === 4 ? styles.layoutStepPayment : ''}`}
+          >
             <div className={styles.formsColumn}>
               <nav className={styles.stepper} aria-label="Checkout progress">
                 {CHECKOUT_STEPS.map(({ num, label }) => (
@@ -769,49 +820,10 @@ export default function CheckoutScreen() {
               )}
 
               {step === 4 && (
-                <section className={styles.card}>
+                <section className={`${styles.card} ${styles.paymentStepCard}`}>
                   <h2 className={styles.cardTitle}>Step 4 — Payment method</h2>
-                  <div className={styles.payOptions}>
-                    <label
-                      className={`${styles.payOption} ${
-                        paymentMethod === 'prepaid' ? styles.payOptionActive : ''
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={paymentMethod === 'prepaid'}
-                        onChange={() => setPaymentMethod('prepaid')}
-                      />
-                      <span>
-                        <strong>Pay Online</strong>
-                        <small>
-                          {paymentConfig?.configured
-                            ? `Secure payment via ${
-                                paymentConfig.provider === 'razorpay' ? 'Razorpay' : 'PayU'
-                              }`
-                            : 'Online gateway not configured yet'}
-                        </small>
-                      </span>
-                    </label>
-                    <label
-                      className={`${styles.payOption} ${
-                        paymentMethod === 'cod' ? styles.payOptionActive : ''
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={paymentMethod === 'cod'}
-                        onChange={() => setPaymentMethod('cod')}
-                      />
-                      <span>
-                        <strong>Cash on Delivery</strong>
-                        <small>Pay when your order arrives</small>
-                      </span>
-                    </label>
-                  </div>
-                  <div className={styles.stepActions}>
+                  <div className={styles.paymentStepDesktopOnly}>{renderPaymentMethodOptions()}</div>
+                  <div className={`${styles.stepActions} ${styles.paymentStepDesktopOnly}`}>
                     <button type="button" className={styles.secondaryBtn} onClick={() => setStep(3)}>
                       Back
                     </button>
@@ -960,6 +972,39 @@ export default function CheckoutScreen() {
                 <span>{formatPrice(payableTotal)}</span>
               </div>
 
+              {step === 4 ? (
+                <div className={styles.summaryPayMobile}>
+                  <p className={styles.summaryPayLabel}>Payment method</p>
+                  {renderPaymentMethodOptions()}
+                  <div className={styles.summaryPayActions}>
+                    <ShopNowButton
+                      as="button"
+                      type="button"
+                      text={
+                        submitting
+                          ? 'Please wait…'
+                          : paymentMethod === 'cod'
+                            ? 'Place COD Order'
+                            : 'Pay Online'
+                      }
+                      variant="onLight"
+                      fullWidth
+                      disabled={submitting}
+                      showArrow={!submitting}
+                      onClick={handlePlaceOrder}
+                    />
+                    <button
+                      type="button"
+                      className={styles.secondaryBtn}
+                      disabled={submitting}
+                      onClick={() => setStep(3)}
+                    >
+                      Back
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
               <Link href="/cart" className={styles.backLink}>
                 ← Back to cart
               </Link>
@@ -967,7 +1012,7 @@ export default function CheckoutScreen() {
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer showCta={false} />
     </div>
   );
 }

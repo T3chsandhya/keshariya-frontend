@@ -2,12 +2,20 @@ import styles from './shipping.module.css';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import PageHeroBanner from '@/components/PageHeroBanner/PageHeroBanner';
-import { BRAND_SHORT, CONTACT, pageMetadata } from '@/lib/seo';
+import {
+  BRAND,
+  BRAND_MARKETING_NAME,
+  BRAND_SHORT,
+  CONTACT,
+  CONTACT_ADDRESS_DISPLAY,
+  POLICY_LAST_UPDATED,
+  SUPPORT_HOURS,
+  pageMetadata,
+} from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: `Shipping Policy | ${BRAND_SHORT}`,
-  description:
-    `Everything you need to know about ${BRAND_SHORT} shipping timelines, charges, tracking, and delivery coverage across India.`,
+  description: `Shipping from ${BRAND} in Solapur — timelines, free delivery, and tracking for tea orders across India.`,
   path: '/policy/shipping-policy',
 });
 
@@ -18,95 +26,125 @@ export default function ShippingPolicyPage() {
       <PageHeroBanner
         variant="simple"
         title="Shipping Policy"
-        subtitle="Last updated: September 2026"
+        subtitle={`Last updated: ${POLICY_LAST_UPDATED}`}
         backLabel="Back to Home"
         backHref="/"
       />
 
       <main className={styles.main}>
         <div className={styles.content}>
+          <p className={styles.paragraph}>
+            Orders placed on this website are fulfilled by <strong>{BRAND}</strong> (
+            {BRAND_MARKETING_NAME}) from our packed &amp; manufacturing address in Solapur,
+            Maharashtra: {CONTACT_ADDRESS_DISPLAY}. Tea is shipped in sealed retail packaging
+            suitable for transit across India.
+          </p>
+
           <h2 className={styles.sectionHeading}>1. Order Processing & Dispatch</h2>
           <p className={styles.paragraph}>
-            All orders are verified and processed within 24–48 business hours from the time of order confirmation. Orders placed on weekends or national holidays will be processed on the next working day. You will receive an email and SMS notification once your order has been dispatched.
+            Orders are verified and packed within <strong>24–48 business hours</strong> of
+            confirmation. Orders placed on Sundays or public holidays are processed on the next
+            working day. You receive email and SMS when your order is dispatched.
           </p>
           <div className={styles.highlightBox}>
-            <p>Business hours: Monday to Saturday, 10:00 AM – 7:00 PM IST. Orders placed after 5:00 PM may be processed the next business day.</p>
+            <p>
+              <strong>Business hours:</strong> {SUPPORT_HOURS}. Orders confirmed after 5:00 PM may ship
+              the next business day.
+            </p>
           </div>
 
           <h2 className={styles.sectionHeading}>2. Estimated Delivery Timelines</h2>
           <p className={styles.paragraph}>
-            Delivery timelines vary depending on your location. Below are estimated delivery windows from the date of dispatch:
+            Delivery times are estimates from the dispatch date and depend on your pin code and
+            courier partner:
           </p>
           <table className={styles.table}>
             <thead>
               <tr>
                 <th>Destination</th>
-                <th>Estimated Delivery</th>
+                <th>Estimated delivery</th>
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td>Maharashtra &amp; neighbouring states</td>
+                <td>2–4 business days</td>
+              </tr>
               <tr>
                 <td>Metro cities (Delhi, Mumbai, Bangalore, Chennai, Hyderabad, Kolkata)</td>
                 <td>3–5 business days</td>
               </tr>
               <tr>
-                <td>Tier-2 cities (Jaipur, Lucknow, Pune, Ahmedabad, Chandigarh, etc.)</td>
+                <td>Other tier-2 cities</td>
                 <td>4–6 business days</td>
               </tr>
               <tr>
-                <td>Tier-3 cities & rural areas</td>
+                <td>Tier-3 &amp; rural areas</td>
                 <td>5–8 business days</td>
               </tr>
               <tr>
-                <td>North-East India & remote locations</td>
+                <td>North-East &amp; remote locations</td>
                 <td>7–10 business days</td>
               </tr>
             </tbody>
           </table>
           <p className={styles.paragraph}>
-            Please note that delivery timelines are estimates and may vary due to factors beyond our control, including weather conditions, courier partner logistics, and local restrictions.
+            Weather, festivals, or courier delays may extend these windows. We appreciate your
+            patience during peak seasons.
           </p>
 
           <h2 className={styles.sectionHeading}>3. Shipping Charges</h2>
           <p className={styles.paragraph}>
-            Shipping is completely free on every order:
+            Delivery is <strong>free on every order</strong> across serviceable Indian pin codes:
           </p>
           <ul className={styles.list}>
-            <li><strong>Free shipping</strong> on all prepaid orders (UPI, cards, net banking)</li>
-            <li><strong>Free shipping</strong> on Cash on Delivery orders, with no extra COD charge</li>
-            <li><strong>No minimum order value</strong> to qualify for free shipping</li>
+            <li>Free shipping on prepaid orders (UPI, cards, net banking)</li>
+            <li>Free shipping on Cash on Delivery — no extra COD fee</li>
+            <li>No minimum order value required</li>
           </ul>
-          <p className={styles.paragraph}>
-            You will not be charged anything for delivery at checkout.
-          </p>
 
           <h2 className={styles.sectionHeading}>4. Order Tracking</h2>
           <p className={styles.paragraph}>
-            Once your order is dispatched, you will receive a tracking link via SMS and email. You can use this link to monitor your shipment in real time through our courier partner's website. If you do not receive tracking information within 48 hours of dispatch, please contact our support team at <strong>{CONTACT.email}</strong>.
+            After dispatch, we send a tracking link by SMS and email. Use it on the courier
+            partner&apos;s site to follow your shipment. If tracking is missing within 48 hours of
+            dispatch, contact <strong>{CONTACT.email}</strong> or <strong>{CONTACT.phone}</strong>.
           </p>
 
           <h2 className={styles.sectionHeading}>5. Undeliverable Orders</h2>
           <p className={styles.paragraph}>
-            If a delivery attempt fails due to an incorrect address, recipient unavailability, or refusal to accept the parcel, our courier partner will make up to 2 additional delivery attempts. If the order remains undelivered after 3 attempts, it will be returned to our warehouse. In such cases:
+            If delivery fails due to a wrong address, repeated non-availability, or refusal, the
+            courier may attempt delivery again (typically up to 3 tries). Unclaimed parcels return to
+            us. For prepaid orders, we refund after deducting applicable return-shipping costs if
+            any; for COD, no charge applies.
           </p>
-          <ul className={styles.list}>
-            <li>For prepaid orders — a full refund will be initiated to your original payment method after deducting return shipping charges</li>
-            <li>For COD orders — no charges will be applicable</li>
-          </ul>
 
           <h2 className={styles.sectionHeading}>6. Serviceable Areas</h2>
           <p className={styles.paragraph}>
-            We currently ship to all serviceable pin codes within India. You can check delivery availability and estimated timelines by entering your pin code during checkout. We do not offer international shipping at this time.
+            We ship to serviceable pin codes throughout India. Enter your pin code at checkout to
+            confirm availability and estimated delivery. International shipping is not available at
+            this time.
           </p>
 
           <h2 className={styles.sectionHeading}>7. Contact Us</h2>
-          <p className={styles.paragraph}>
-            For any shipping-related queries or concerns, please reach out to us:
-          </p>
+          <p className={styles.paragraph}>Shipping or delivery questions:</p>
           <ul className={styles.list}>
-            <li><strong>Email:</strong> {CONTACT.email}</li>
-            <li><strong>Phone:</strong> {CONTACT.phone}</li>
-            <li><strong>Hours:</strong> Mon – Sat, 10:00 AM – 6:00 PM IST</li>
+            <li>
+              <strong>Email:</strong> {CONTACT.email}
+            </li>
+            <li>
+              <strong>Phone:</strong> {CONTACT.phone}
+            </li>
+            <li>
+              <strong>Address:</strong> {CONTACT_ADDRESS_DISPLAY}
+            </li>
+            {CONTACT.fssai ? (
+              <li>
+                <strong>FSSAI Lic. No.:</strong> {CONTACT.fssai}
+              </li>
+            ) : null}
+            <li>
+              <strong>Hours:</strong> {SUPPORT_HOURS}
+            </li>
           </ul>
         </div>
       </main>

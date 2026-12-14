@@ -3,14 +3,13 @@
 import { Suspense, useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ShoppingCart, User, ArrowRight } from 'lucide-react';
+import { Menu, X, ShoppingCart, User, ChevronLeft, ChevronRight } from 'lucide-react';
 import HeaderSearch from './HeaderSearch';
 import { useCart } from '@/context/CartContext';
 import authService from '@/lib/services/auth';
 import { BRAND_SHORT } from '@/lib/seo';
 import Logo from '@/components/Logo/Logo';
 import SocialLinks from '@/components/SocialLinks/SocialLinks';
-import CategoryNav from '@/components/CategoryNav/CategoryNav';
 import { FEATURES } from '@/lib/features';
 import styles from './header.module.css';
 
@@ -67,8 +66,6 @@ export default function Header() {
     { label: 'Contact', href: '/contact-us' },
   ].filter(Boolean);
 
-  const isHome = pathname === '/';
-
   return (
     <>
       <header className={styles.header}>
@@ -86,7 +83,7 @@ export default function Header() {
               <Menu size={24} strokeWidth={1.5} />
             </button>
 
-            <Logo className={styles.headerLogo} onDark />
+            <Logo className={styles.headerLogo} showWordmark wordmarkStacked />
           </div>
 
           {/* ================= CENTER SECTION: nav links ================= */}
@@ -130,8 +127,6 @@ export default function Header() {
         </div>
       </header>
 
-      {!isHome ? <CategoryNav /> : null}
-
       {/* ================= MOBILE DRAWER MENU ================= */}
       {(mobileMenuOpen || mobileMenuClosing) && (
         <div
@@ -145,7 +140,7 @@ export default function Header() {
             aria-modal="true"
           >
             <div className={styles.drawerHeader}>
-              <Logo size="sm" onClick={closeMobileMenu} />
+              <Logo size="sm" onDark showWordmark onClick={closeMobileMenu} />
               <button
                 type="button"
                 className={styles.drawerCloseBtn}
@@ -157,17 +152,26 @@ export default function Header() {
             </div>
 
             <nav className={styles.drawerNav}>
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`${styles.drawerNavLink} ${pathname === link.href ? styles.drawerNavLinkActive : ''}`}
-                  onClick={closeMobileMenu}
-                >
-                  <span>{link.label}</span>
-                  <ArrowRight size={16} className={styles.drawerLinkArrow} />
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`${styles.drawerNavLink} ${isActive ? styles.drawerNavLinkActive : ''}`}
+                    onClick={closeMobileMenu}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {isActive ? (
+                      <ChevronLeft size={20} strokeWidth={2} className={styles.drawerNavChevron} aria-hidden />
+                    ) : null}
+                    <span className={styles.drawerNavLabel}>{link.label}</span>
+                    {isActive ? (
+                      <ChevronRight size={20} strokeWidth={2} className={styles.drawerNavChevron} aria-hidden />
+                    ) : null}
+                  </Link>
+                );
+              })}
 
               <div className={styles.drawerDivider} />
 

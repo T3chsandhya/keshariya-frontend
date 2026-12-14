@@ -118,8 +118,8 @@
 }
 
 .thumbActive {
-  border-color: #5c3d2e;
-  box-shadow: 0 0 0 2px rgba(92, 61, 46, 0.25);
+  border-color: var(--brand-maroon);
+  box-shadow: 0 0 0 2px rgba(109, 37, 37, 0.25);
 }
 
 .empty {
@@ -156,7 +156,7 @@
 }
 
 .uploadZone:hover:not(:disabled) {
-  border-color: #5c3d2e;
+  border-color: var(--brand-maroon);
   background: #faf7f5;
 }
 

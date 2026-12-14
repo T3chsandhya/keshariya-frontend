@@ -1,57 +1,91 @@
-import { ASSETS } from '@/lib/assets';
+import {
+  ASSETS,
+  BRAND_IMAGE_HEIGHT,
+  BRAND_IMAGE_SRC,
+  BRAND_IMAGE_WIDTH,
+} from '@/lib/assets';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(
   /\/+$/,
   ''
 );
-export const BRAND =
-  process.env.NEXT_PUBLIC_SITE_NAME || 'Amakund Producer Company Limited';
-export const BRAND_SHORT = 'Amakund';
-export const COLLECTIVE_NAME = 'Bonda Beadworks Collective';
-/** Marketplace listing slug (reference for ONDC / partner storefronts). */
-export const SHOP_LISTING_SLUG = 'amakund-poducer-company-limited-c594facf';
+export const BRAND = process.env.NEXT_PUBLIC_SITE_NAME || 'Keshariya Tea Co.';
+export const BRAND_SHORT = 'Keshariya Tea';
+/** Marketing / legacy name used in brand story copy. */
+export const BRAND_MARKETING_NAME = 'Keshariya Tea Company';
+/** Flagship tea line sold under Keshariya Tea Company. */
+export const COLLECTIVE_NAME = 'Governor Tea';
+export const TAGLINE = 'Good Tea Needs Nothing But Good Quality.';
+export const TAGLINE_PURE = 'No Adulteration. No Artificial Colours. Just Pure Tea.';
+export const POLICY_LAST_UPDATED = 'December 2025';
+export const SUPPORT_HOURS = 'Mon – Sat, 10:00 AM – 6:00 PM IST';
 
 export const INSTAGRAM_URL = (process.env.NEXT_PUBLIC_INSTAGRAM_URL || '').trim();
 export const SOCIAL_LINKS = [INSTAGRAM_URL].filter(Boolean);
 
-export const CONTACT = {
-  phone: '+91 94387 14921',
-  phoneIntl: '+91-94387-14921',
-  whatsapp: '919438714921',
-  email: 'amakundproducerorganisation@gmail.com',
-  street: 'In front of Medical, Main Road Khairput',
-  locality: 'Malkangiri',
-  region: 'Odisha',
-  postalCode: '764046',
+const DEFAULT_CONTACT = {
+  phone: '+91 94235 90126',
+  phoneIntl: '+91-94235-90126',
+  whatsapp: '919423590126',
+  email: 'keshariyatea@gmail.com',
+  street: '39, Bhudhwar Peth, Samrat Chouk, Near D Mart (Pune Naka)',
+  locality: 'Solapur',
+  region: 'Maharashtra',
+  postalCode: '413002',
   address:
-    'AMAKUND PRODUCER COMPANY LIMITED, In front of Medical, Main Road Khairput, Malkangiri, Odisha 764046',
+    'Keshariya Tea Co., 39, Bhudhwar Peth, Samrat Chouk, Near D Mart (Pune Naka), Solapur, Maharashtra 413002',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=AMAKUND+PRODUCER+COMPANY+LIMITED+Khairput+Malkangiri+764046',
+    'https://www.google.com/maps/search/?api=1&query=Keshariya+Tea+Co+Bhudhwar+Peth+Solapur+Maharashtra+413002',
   gstin: '',
+  fssai: '11519041000637',
 };
 
-export const SERVICE_AREAS = ['Malkangiri', 'Odisha', 'India'];
+export const CONTACT = {
+  phone: (process.env.NEXT_PUBLIC_CONTACT_PHONE || DEFAULT_CONTACT.phone).trim(),
+  phoneIntl: (process.env.NEXT_PUBLIC_CONTACT_PHONE_INTL || DEFAULT_CONTACT.phoneIntl).trim(),
+  whatsapp: (process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || DEFAULT_CONTACT.whatsapp).replace(
+    /\D/g,
+    ''
+  ),
+  email: (process.env.NEXT_PUBLIC_CONTACT_EMAIL || DEFAULT_CONTACT.email).trim(),
+  street: (process.env.NEXT_PUBLIC_CONTACT_STREET || DEFAULT_CONTACT.street).trim(),
+  locality: (process.env.NEXT_PUBLIC_CONTACT_LOCALITY || DEFAULT_CONTACT.locality).trim(),
+  region: (process.env.NEXT_PUBLIC_CONTACT_REGION || DEFAULT_CONTACT.region).trim(),
+  postalCode: (process.env.NEXT_PUBLIC_CONTACT_POSTAL || DEFAULT_CONTACT.postalCode).trim(),
+  address: (process.env.NEXT_PUBLIC_CONTACT_ADDRESS || DEFAULT_CONTACT.address).trim(),
+  mapsUrl: (process.env.NEXT_PUBLIC_MAPS_URL || DEFAULT_CONTACT.mapsUrl).trim(),
+  gstin: (process.env.NEXT_PUBLIC_GSTIN || DEFAULT_CONTACT.gstin).trim(),
+  fssai: (process.env.NEXT_PUBLIC_FSSAI || DEFAULT_CONTACT.fssai).trim(),
+};
 
-export const HOME_DESCRIPTION_LONG =
-  'Amakund Producer Organisation proudly presents Bonda Beadworks Collective, where every handcrafted creation reflects the rich heritage, identity, and timeless artistry of the Bonda tribal community. Crafted by skilled artisans using authentic traditional techniques, each piece carries generations of cultural legacy while embracing contemporary appeal. By bringing indigenous craftsmanship directly to your doorstep, we connect age-old traditions with the modern marketplace. Every purchase helps preserve tribal art forms, supports sustainable rural livelihoods and empowers indigenous artisans to share their exceptional craftsmanship with the world, offering you unique, high-quality products that are truly crafted by tradition and worn by the world.';
+export const CONTACT_ADDRESS_DISPLAY =
+  CONTACT.address ||
+  [BRAND, CONTACT.street, CONTACT.locality, CONTACT.region, CONTACT.postalCode]
+    .filter(Boolean)
+    .join(', ');
 
-export const HOME_TITLE = `Bonda Beadworks & Tribal Handicrafts Online | ${BRAND_SHORT}`;
-export const HOME_DESCRIPTION =
-  'Shop authentic Bonda tribal beadwork and handcrafted jewellery from Amakund Producer Company Limited in Malkangiri, Odisha. Preserve heritage and support artisan livelihoods.';
+export const SERVICE_AREAS = ['Solapur', 'Maharashtra', 'India'];
+
+export const HOME_DESCRIPTION_LONG = `At ${BRAND_MARKETING_NAME}, our journey rests on one belief — ${TAGLINE} With over 35 years in tea and a second generation carrying the work forward, we blend tradition with modern quality standards. We focus on selecting the right leaves and perfecting each blend through professional tasting. ${TAGLINE_PURE} Experienced tea tasters check every batch for natural colour, strong aroma, rich taste, and consistency — without unnecessary mixing or shortcuts. We bring fresh, quality-assured tea to every household, so each cup of ${COLLECTIVE_NAME} tastes authentic from first sip to last. ${BRAND_MARKETING_NAME} — carrying forward a legacy, one perfect cup at a time.`;
+
+export const HOME_ORIGIN_LINE = `From Solapur, Maharashtra, ${BRAND_SHORT} brings quality-assured tea to your kitchen — packed to the same standards as every ${COLLECTIVE_NAME} pack.`;
+
+export const HOME_TITLE = `Buy ${COLLECTIVE_NAME} & Premium Tea Online | ${BRAND_SHORT}`;
+export const HOME_DESCRIPTION = `Shop pure, quality-assured tea from ${BRAND}. Over 35 years of expertise, expert blending, and ${COLLECTIVE_NAME} — no adulteration, no artificial colours, pan-India delivery.`;
 
 export const SITE_KEYWORDS = [
-  'Bonda beadwork',
-  'Bonda tribal jewellery',
-  'tribal handicrafts Odisha',
-  'handcrafted bead jewellery',
-  'indigenous artisans India',
-  'Malkangiri handicrafts',
-  'Amakund Producer Company',
-  'Bonda Beadworks Collective',
-  'tribal art online',
-  'ethical handmade jewellery',
-  'Odisha tribal crafts',
-  'buy beadwork online India',
+  'Keshariya Tea',
+  'Keshariya Tea Company',
+  'Governor Tea',
+  'pure tea online',
+  'quality tea India',
+  'tea without adulteration',
+  'loose leaf tea',
+  'Indian tea brand',
+  'buy tea online',
+  'premium tea blend',
+  'tea tasters blend',
+  'fresh tea delivery India',
   BRAND_SHORT,
   COLLECTIVE_NAME,
 ];
@@ -62,10 +96,20 @@ const defaultOgImageUrl = ASSETS.ogImage.startsWith('http')
 
 export const DEFAULT_OG_IMAGE = {
   url: defaultOgImageUrl,
-  width: 512,
-  height: 512,
+  width: BRAND_IMAGE_WIDTH,
+  height: BRAND_IMAGE_HEIGHT,
   type: 'image/png',
-  alt: `${COLLECTIVE_NAME} – ${BRAND_SHORT}`,
+  alt: `${BRAND_MARKETING_NAME} – ${COLLECTIVE_NAME} | ${BRAND_SHORT}`,
+};
+
+/** Next.js metadata `icons` — all derived from the brand logo (`public/assets/logo.png`). */
+export const SITE_METADATA_ICONS = {
+  icon: [
+    { url: BRAND_IMAGE_SRC, type: 'image/png', sizes: 'any' },
+    { url: '/favicon.ico', sizes: '32x32', type: 'image/x-icon' },
+  ],
+  shortcut: BRAND_IMAGE_SRC,
+  apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
 };
 
 const TITLE_MAX = 65;
@@ -122,18 +166,18 @@ export const truncate = (text, max) => {
 export const cleanProductName = (name) =>
   String(name || '')
     .replace(/\s*[|–—-]\s*chair\s*dekho(\.com)?\s*$/i, '')
-    .replace(/\s*[|–—-]\s*amakund(\s*producer(\s*company)?(\s*limited)?)?\s*$/i, '')
+    .replace(/\s*[|–—-]\s*keshariya(\s*tea(\s*company)?)?\s*$/i, '')
+    .replace(/\s*[|–—-]\s*governor\s*tea\s*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
 
 const PRODUCT_TYPES = [
-  { key: 'necklace', label: 'necklace', plural: 'necklaces', re: /necklace|mala|garland/i },
-  { key: 'bracelet', label: 'bracelet', plural: 'bracelets', re: /bracelet|bangle|wristband/i },
-  { key: 'earring', label: 'earring', plural: 'earrings', re: /earring|jhumka|hoop/i },
-  { key: 'beadwork', label: 'beadwork piece', plural: 'beadwork pieces', re: /bead|beadwork/i },
-  { key: 'accessory', label: 'accessory', plural: 'accessories', re: /accessory|hairpin|anklet|ring/i },
-  { key: 'handicraft', label: 'handicraft', plural: 'handicrafts', re: /handcraft|handmade|artisan|tribal/i },
-  { key: 'craft', label: 'handcrafted item', plural: 'handcrafted items', re: /craft|artisan/i },
+  { key: 'loose', label: 'loose tea', plural: 'loose teas', re: /loose|leaf|chakki/i },
+  { key: 'teabag', label: 'tea bag pack', plural: 'tea bag packs', re: /tea\s*bag|dip/i },
+  { key: 'blend', label: 'tea blend', plural: 'tea blends', re: /blend|masala|chai/i },
+  { key: 'pack', label: 'tea pack', plural: 'tea packs', re: /pack|pouch|tin|jar/i },
+  { key: 'gift', label: 'gift pack', plural: 'gift packs', re: /gift|hamper/i },
+  { key: 'bulk', label: 'bulk tea', plural: 'bulk teas', re: /bulk|wholesale|institutional/i },
 ];
 
 export function detectProductType(product) {
@@ -170,10 +214,10 @@ export function buildProductTitle(product) {
   const override = String(product?.seo_title || '').trim();
   if (override) return override;
 
-  const name = cleanProductName(product?.name) || 'Handcrafted piece';
+  const name = cleanProductName(product?.name) || 'Premium tea';
   const candidates = [
-    `${name} – Bonda Beadwork | ${BRAND_SHORT}`,
-    `${name} – Handcrafted in Odisha | ${BRAND_SHORT}`,
+    `${name} – ${COLLECTIVE_NAME} | ${BRAND_SHORT}`,
+    `${name} – Pure Tea | ${BRAND_SHORT}`,
     `${name} | ${BRAND_SHORT}`,
     name,
   ];
@@ -215,10 +259,10 @@ export function buildProductDescription(product, defs = []) {
   const override = String(product?.seo_description || '').trim();
   if (override) return truncate(override, DESCRIPTION_MAX);
 
-  const name = cleanProductName(product?.name) || 'this handcrafted piece';
+  const name = cleanProductName(product?.name) || 'this tea';
   const { low } = getPriceRange(product);
   const price = formatInr(low);
-  const lead = `Buy ${name} online${price ? ` at ${price}` : ''} from ${COLLECTIVE_NAME} by ${BRAND_SHORT} – authentic Bonda tribal beadwork shipped across India.`;
+  const lead = `Buy ${name} online${price ? ` at ${price}` : ''} from ${BRAND_SHORT} — ${COLLECTIVE_NAME} and quality-assured blends shipped across India.`;
 
   const highlightKeys = ['color', 'material', 'design', 'finish', 'size', 'weight'];
   const highlightValues = highlightKeys
@@ -253,15 +297,15 @@ export function buildProductKeywords(product) {
       `${type.label} price`,
       `buy ${type.label} online`,
       `${type.plural} Odisha`,
-      `Bonda ${type.label}`,
+      `${COLLECTIVE_NAME} ${type.label}`,
     );
     if (color) words.push(`${color.toLowerCase()} ${type.label}`);
   }
   if (product?.category) words.push(product.category);
   words.push(
-    'Bonda beadwork',
-    'tribal handicrafts Odisha',
-    'Malkangiri handicrafts',
+    'pure tea',
+    'quality tea India',
+    'Governor Tea',
     BRAND_SHORT,
     COLLECTIVE_NAME
   );
@@ -414,10 +458,10 @@ export function buildOrganizationJsonLd() {
     '@type': ['Store', 'OnlineStore'],
     '@id': `${SITE_URL}/#organization`,
     name: BRAND,
-    alternateName: [COLLECTIVE_NAME, BRAND_SHORT],
+    alternateName: [BRAND_MARKETING_NAME, COLLECTIVE_NAME, BRAND_SHORT],
     description: HOME_DESCRIPTION_LONG,
     url: SITE_URL,
-    logo: absoluteUrl('/icon.png'),
+    logo: absoluteUrl(BRAND_IMAGE_SRC),
     image: defaultOgImageUrl,
     ...(SOCIAL_LINKS.length ? { sameAs: SOCIAL_LINKS } : {}),
     email: CONTACT.email,
@@ -432,6 +476,15 @@ export function buildOrganizationJsonLd() {
       addressCountry: 'IN',
     },
     ...(CONTACT.gstin ? { taxID: CONTACT.gstin } : {}),
+    ...(CONTACT.fssai
+      ? {
+          hasCertification: {
+            '@type': 'Certification',
+            name: 'FSSAI License',
+            certificationIdentification: CONTACT.fssai,
+          },
+        }
+      : {}),
     areaServed: SERVICE_AREAS.map((name) => ({ '@type': 'AdministrativeArea', name })),
     contactPoint: {
       '@type': 'ContactPoint',
@@ -460,7 +513,7 @@ export function buildCategorySeo(category) {
   const name = String(category?.name || '').trim();
   const autoTitle =
     [
-      `${name} – Bonda Handicrafts | ${BRAND_SHORT}`,
+      `${name} – ${COLLECTIVE_NAME} | ${BRAND_SHORT}`,
       `${name} – Shop Online | ${BRAND_SHORT}`,
       `${name} | ${BRAND_SHORT}`,
     ].find((c) => c.length <= TITLE_MAX) || name;
@@ -469,7 +522,7 @@ export function buildCategorySeo(category) {
   const intro = stripHtml(category?.description);
   const parts = [
     intro ? (/[.!?]$/.test(intro) ? intro : `${intro}.`) : '',
-    `Shop ${name.toLowerCase()} from ${COLLECTIVE_NAME} – handcrafted in Malkangiri, Odisha, delivered across India.`,
+    `Shop ${name.toLowerCase()} from ${BRAND_SHORT} — ${COLLECTIVE_NAME} and carefully selected blends delivered across India.`,
     'Secure checkout & cash on delivery.',
   ];
   let autoDescription = '';

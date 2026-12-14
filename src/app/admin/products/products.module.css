@@ -609,7 +609,7 @@
 .categoryCheckItem input {
   width: 16px;
   height: 16px;
-  accent-color: #5c3d2e;
+  accent-color: var(--brand-maroon);
   cursor: pointer;
   flex-shrink: 0;
 }

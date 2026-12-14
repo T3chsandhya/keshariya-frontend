@@ -6,12 +6,12 @@ export default function TrustBar() {
     {
       icon: <ShieldCheck size={22} />,
       title: 'Quality Checked',
-      desc: 'Handcrafted by Bonda artisans',
+      desc: 'Quality-assured blends',
     },
     {
       icon: <Truck size={22} />,
       title: 'Pan-India Delivery',
-      desc: 'Shipped from Malkangiri, Odisha',
+      desc: 'Delivered across India',
     },
     {
       icon: <RotateCcw size={22} />,

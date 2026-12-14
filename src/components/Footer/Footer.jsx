@@ -3,21 +3,25 @@ import { ArrowUpRight } from 'lucide-react';
 import Logo from '@/components/Logo/Logo';
 import { FEATURES } from '@/lib/features';
 import SocialLinks from '@/components/SocialLinks/SocialLinks';
-import { HOME_DESCRIPTION, CONTACT } from '@/lib/seo';
+import { BRAND_MARKETING_NAME, HOME_DESCRIPTION, CONTACT } from '@/lib/seo';
+import FooterCta from './FooterCta';
 import styles from './footer.module.css';
 
-export default function Footer() {
+export default function Footer({ showCta = true }) {
   return (
     <>
+      {showCta ? <FooterCta /> : null}
       <footer className={styles.footer}>
         <div className={styles.inner}>
           <div className={styles.brandCol}>
             <Logo size="lg" className={styles.brandLogoLink} onDark />
+            <p className={styles.brandName}>{BRAND_MARKETING_NAME}</p>
             <p className={styles.brandDesc}>{HOME_DESCRIPTION}</p>
             <SocialLinks className={styles.socialRow} />
-            {CONTACT.gstin ? (
-              <p className={styles.gstin}>GST - {CONTACT.gstin}</p>
+            {CONTACT.fssai ? (
+              <p className={styles.gstin}>FSSAI Lic. No. {CONTACT.fssai}</p>
             ) : null}
+            {CONTACT.gstin ? <p className={styles.gstin}>GSTIN — {CONTACT.gstin}</p> : null}
           </div>
 
           <div className={styles.quickCol}>

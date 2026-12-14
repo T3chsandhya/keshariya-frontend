@@ -1,3 +1,4 @@
+import { SITE_ICON_MANIFEST } from '@/lib/assets';
 import { BRAND, BRAND_SHORT, HOME_DESCRIPTION } from '@/lib/seo';
 
 export default function manifest() {
@@ -7,13 +8,8 @@ export default function manifest() {
     description: HOME_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#4a2c17',
-    icons: [
-      { src: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
-      { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-      { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    background_color: '#fff8e7',
+    theme_color: '#6d2525',
+    icons: SITE_ICON_MANIFEST,
   };
 }

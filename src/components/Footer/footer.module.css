@@ -1,6 +1,6 @@
 .footer {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: var(--accent-hover, #4a2c17);
+  background-color: var(--footer-bg);
   color: #ffffff;
   padding: clamp(var(--section-space-mobile), 6vw, 70px) var(--gutter-inline) 32px;
   margin-top: auto;
@@ -50,9 +50,21 @@
   align-items: center;
   width: fit-content;
   text-decoration: none;
+  --logo-h: clamp(72px, 11vw, 112px);
+}
+
+.brandName {
+  margin: -4px 0 0;
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.125rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.25;
 }
 
 .brandDesc {
+  margin: 0;
   color: rgba(255, 255, 255, 0.82);
   font-size: var(--text-body);
   line-height: 1.6;
@@ -78,13 +90,15 @@
 }
 
 .link {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--brand-gold);
   font-size: var(--text-body);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   transition: color var(--transition-fast);
 }
 
 .link:hover {
-  color: #ffffff;
+  color: var(--brand-gold-bright);
 }
 
 .bottomBar {
@@ -139,7 +153,7 @@
 /* ================= DEVELOPER CREDIT STRIP ================= */
 .credit {
   width: 100%;
-  background: #000000;
+  background: var(--brand-brown-deep);
   color: rgba(255, 255, 255, 0.72);
   font-size: var(--text-micro);
   letter-spacing: 0.02em;
@@ -180,8 +194,8 @@
 }
 
 .creditLink:hover {
-  color: #c4a484;
-  text-decoration-color: #c4a484;
+  color: var(--brand-gold-cream);
+  text-decoration-color: var(--brand-gold-cream);
 }
 
 .creditLink:focus-visible {
@@ -198,13 +212,13 @@
   flex-shrink: 0;
   border-radius: 999px;
   background: #ffffff;
-  color: #000000;
+  color: var(--brand-brown-deep);
   transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .creditBtn:hover {
   transform: translate(2px, -2px);
-  background: #c4a484;
+  background: var(--brand-gold);
 }
 
 .creditBtn:focus-visible {

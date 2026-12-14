@@ -24,7 +24,7 @@ const emptyOption = () => ({
   mrp: '',
   stock: '0',
   weight: '',
-  hex: '#5c3d2e',
+  hex: '#6d2525',
   colors: [],
   image_url: '',
   images: [],
@@ -131,7 +131,7 @@ export default function EditProductPage() {
           Array.isArray(product.colors)
             ? product.colors.map((c) => ({
                 name: c.name || '',
-                hex: c.hex || '#5c3d2e',
+                hex: c.hex || '#6d2525',
               }))
             : []
         );
@@ -149,9 +149,9 @@ export default function EditProductPage() {
             mrp: o.mrp != null ? String(o.mrp) : '',
             stock: o.stock != null ? String(o.stock) : '0',
             weight: o.weight != null ? String(o.weight) : '',
-            hex: o.hex || (o.colors?.[0]?.hex) || '#5c3d2e',
+            hex: o.hex || (o.colors?.[0]?.hex) || '#6d2525',
             colors: Array.isArray(o.colors)
-              ? o.colors.map((c) => ({ name: c.name || '', hex: c.hex || '#5c3d2e' }))
+              ? o.colors.map((c) => ({ name: c.name || '', hex: c.hex || '#6d2525' }))
               : o.hex
                 ? [{ name: o.name || '', hex: o.hex }]
                 : [],
@@ -721,7 +721,7 @@ export default function EditProductPage() {
                             <input
                               type="color"
                               className={styles.colorCircle}
-                              value={opt.hex || '#5c3d2e'}
+                              value={opt.hex || '#6d2525'}
                               onChange={(e) =>
                                 updateOption(vIndex, oIndex, {
                                   hex: e.target.value,
@@ -747,7 +747,7 @@ export default function EditProductPage() {
                                 const next = [
                                   ...(Array.isArray(opt.colors) && opt.colors.length
                                     ? opt.colors
-                                    : [{ name: opt.name || '', hex: opt.hex || '#5c3d2e' }]),
+                                    : [{ name: opt.name || '', hex: opt.hex || '#6d2525' }]),
                                   { name: '', hex: '#c45c26' },
                                 ];
                                 updateOption(vIndex, oIndex, {
@@ -764,7 +764,7 @@ export default function EditProductPage() {
                                   key={ci}
                                   type="color"
                                   className={styles.colorCircle}
-                                  value={c.hex || '#5c3d2e'}
+                                  value={c.hex || '#6d2525'}
                                   onChange={(e) => {
                                     const next = opt.colors.map((x, i) =>
                                       i === ci ? { ...x, hex: e.target.value } : x

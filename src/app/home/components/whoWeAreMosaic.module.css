@@ -7,7 +7,7 @@
   background: #6d7354;
   border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 20px 44px rgba(74, 44, 23, 0.18);
+  box-shadow: 0 20px 44px rgba(109, 37, 37, 0.18);
 }
 
 .gridLines {
@@ -89,7 +89,7 @@
   text-align: center;
   padding: 8px;
   color: rgba(255, 255, 255, 0.9);
-  background: linear-gradient(145deg, #5c3d2e, #4a2c17);
+  background: linear-gradient(145deg, var(--brand-maroon), var(--brand-maroon-deep));
 }
 
 /* Organic placement — not a rigid grid */

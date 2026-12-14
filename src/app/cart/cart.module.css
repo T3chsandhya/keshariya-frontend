@@ -39,7 +39,7 @@
 .sectionTitle {
   font-size: var(--text-h2);
   font-weight: 400;
-  color: var(--text-main);
+  color: var(--heading-color);
   letter-spacing: -0.01em;
   line-height: 1.15;
   margin: 0;

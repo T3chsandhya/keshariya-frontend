@@ -48,7 +48,7 @@ const RANGE_CAPTION = {
   '12m': 'last 12 months',
 };
 
-const ACCENT = '#5c3d2e';
+const ACCENT = '#6d2525';
 
 const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 
@@ -220,7 +220,7 @@ export default function SalesChart() {
                       allowDecimals={metric.money}
                     />
                     <Tooltip
-                      cursor={{ fill: 'rgba(92, 61, 46, 0.06)' }}
+                      cursor={{ fill: 'rgba(109, 37, 37, 0.06)' }}
                       content={<ChartTooltip metric={metric} />}
                     />
                     <Bar

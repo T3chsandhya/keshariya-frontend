@@ -18,6 +18,11 @@ function resolveAuthToken(url = '', method = 'get') {
   const verb = String(method || 'get').toLowerCase();
   const path = String(url);
 
+  // Never attach a stale token to the login call (common after copying from another project).
+  if (path.includes('/admin/login')) {
+    return null;
+  }
+
   const isPromoValidate = path.includes('/promocodes/validate');
   const isPromoAdminMutation =
     path.includes('/promocodes') &&

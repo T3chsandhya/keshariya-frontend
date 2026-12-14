@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import styles from './login.module.css';
@@ -11,6 +11,10 @@ export default function AdminLoginPage() {
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('admin');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    authService.logoutAdmin();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -35,7 +39,7 @@ export default function AdminLoginPage() {
     <div className={styles.container}>
       <div className={styles.card}>
         <div className={styles.header}>
-          <h1 className={styles.brand}>Amakund Admin</h1>
+          <h1 className={styles.brand}>Keshariya Admin</h1>
           <p className={styles.subtitle}>Sign in to manage your store</p>
         </div>
 

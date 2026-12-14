@@ -48,9 +48,9 @@
   gap: 8px;
   height: 40px;
   padding: 0 12px;
-  border: 1.5px solid #000000;
+  border: 1.5px solid var(--cta);
   background: #ffffff;
-  color: #000000;
+  color: var(--accent);
   cursor: pointer;
 }
 
@@ -65,7 +65,7 @@
   appearance: none;
   border: none;
   background: transparent;
-  color: #000000;
+  color: var(--accent);
   font-size: 0.85rem;
   font-weight: 500;
   padding-right: 18px;
@@ -85,7 +85,7 @@
 .sectionTitle {
   font-size: var(--text-h2);
   font-weight: 400;
-  color: var(--text-main);
+  color: var(--heading-color);
   letter-spacing: -0.01em;
   line-height: 1.15;
   margin: 0;
@@ -112,9 +112,9 @@
 }
 
 .clearBtn {
-  border: 1.5px solid #000000;
+  border: 1.5px solid var(--cta);
   background: transparent;
-  color: #000000;
+  color: var(--accent);
   padding: 10px 16px;
   font-size: 0.75rem;
   font-weight: 700;
@@ -125,7 +125,7 @@
 }
 
 .clearBtn:hover {
-  background: #000000;
+  background: var(--cta);
   color: #ffffff;
 }
 
@@ -235,7 +235,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #5c3d2e;
+  color: var(--brand-maroon);
 }
 
 .productName {
@@ -292,11 +292,12 @@
 .productBuyNowBtn {
   flex: 1;
   width: 100%;
-  border: 1.5px solid #000000;
-  background: #000000;
+  border: 1.5px solid var(--cta);
+  background: var(--cta);
   color: #ffffff;
   padding: 0 12px;
   height: 38px;
+  border-radius: var(--button-radius);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -309,7 +310,7 @@
 }
 
 .productBuyNowBtn:hover {
-  background: #222222;
+  background: var(--cta-hover);
   color: #ffffff;
 }
 
@@ -320,16 +321,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #000000;
+  border-radius: var(--button-radius);
+  border: 1.5px solid var(--cta);
   background: #ffffff;
-  color: #000000;
+  color: var(--accent);
   cursor: pointer;
   box-sizing: border-box;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .productCartBtn:hover {
-  background: #000000;
+  background: var(--cta);
   color: #ffffff;
 }
 

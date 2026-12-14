@@ -2,8 +2,8 @@
   position: relative;
   z-index: 90;
   width: 100%;
-  background: var(--accent-hover, #4a2c17);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  background: var(--header-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .inner {

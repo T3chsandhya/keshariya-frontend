@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #000000;
+  background: linear-gradient(160deg, var(--brand-brown-deep) 0%, var(--brand-brown-rich) 45%, var(--brand-gold-soft) 100%);
   padding: 20px;
 }
 
@@ -24,7 +24,7 @@
 .brand {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #000000;
+  color: var(--brand-brown-deep);
   margin-bottom: 6px;
 }
 
@@ -62,11 +62,11 @@
 }
 
 .input:focus {
-  border-color: #000000;
+  border-color: var(--accent);
 }
 
 .button {
-  background-color: #000000;
+  background-color: var(--cta);
   color: #ffffff;
   padding: 12px;
   border-radius: var(--radius-sm);

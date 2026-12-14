@@ -5,7 +5,6 @@ import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
-import CategoryMarquee from '@/app/home/components/CategoryMarquee';
 import productService from '@/lib/services/products';
 import { useCart } from '@/context/CartContext';
 import toast from 'react-hot-toast';
@@ -46,12 +45,12 @@ const stripHtml = (raw) =>
 
 const DEFAULT_FAQS = [
   {
-    q: 'Is this product handmade?',
-    a: 'Yes. Our Bonda beadwork is crafted by skilled tribal artisans using traditional techniques. Natural variation in colour and pattern is part of authentic handwork.',
+    q: 'Is this tea pure and quality-assured?',
+    a: 'Yes. Keshariya Tea Company blends are tasted and evaluated for natural colour, aroma, and taste — with no adulteration and no artificial colours.',
   },
   {
-    q: 'How should I care for this product?',
-    a: 'Store in a dry place, avoid prolonged water exposure and harsh chemicals, and wipe gently with a soft cloth when needed.',
+    q: 'How should I store this tea?',
+    a: 'Store in a cool, dry place away from strong odours and direct sunlight. Reseal the pack after opening to keep freshness.',
   },
   {
     q: 'How long does delivery take?',
@@ -597,14 +596,10 @@ function ProductDetailPageInner({ initialProduct, initialDefs, initialColor }) {
                   <div className={styles.priceRow}>
                     <div className={styles.priceGroup}>
                       <span className={styles.price}>{formatPrice(displayPrice)}</span>
-                      <span className={styles.priceUnit}>/Pc</span>
                       {hasDiscount && (
                         <span className={styles.mrp}>{formatPrice(displayMrp)}</span>
                       )}
                     </div>
-                    <p className={`${styles.stock} ${inStock ? styles.inStock : styles.outStock}`}>
-                      {inStock ? `${displayStock} in stock` : 'Out of stock'}
-                    </p>
                   </div>
 
                   {(() => {
@@ -839,7 +834,6 @@ function ProductDetailPageInner({ initialProduct, initialDefs, initialColor }) {
           )}
         </div>
       </main>
-      <CategoryMarquee />
       <Footer />
     </div>
   );

@@ -7,7 +7,6 @@ import {
   ProductShowcase,
   WhyChooseUs,
   WhoWeAre,
-  CategoryMarquee,
 } from './components';
 
 export default function HomeScreen() {
@@ -20,7 +19,6 @@ export default function HomeScreen() {
         <ProductShowcase />
         <WhyChooseUs />
         <WhoWeAre />
-        <CategoryMarquee />
       </main>
       <Footer />
     </div>

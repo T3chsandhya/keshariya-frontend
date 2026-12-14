@@ -27,7 +27,7 @@
   font-family: var(--font-family-heading);
   font-size: var(--text-h2);
   font-weight: 400;
-  color: var(--text-main);
+  color: var(--heading-color);
   letter-spacing: -0.01em;
   margin-bottom: clamp(16px, 2vw, 24px);
   padding-bottom: 12px;
@@ -70,7 +70,7 @@
   border: none;
   font-size: var(--text-h3);
   font-weight: 600;
-  color: var(--text-main);
+  color: var(--heading-color);
   text-align: left;
   cursor: pointer;
   font-family: var(--font-family-sans);

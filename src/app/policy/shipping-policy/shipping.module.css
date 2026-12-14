@@ -18,15 +18,16 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: clamp(28px, 4vw, 48px);
-  line-height: 1.8;
+  font-size: 0.875rem;
+  line-height: 1.65;
   color: #334155;
   box-shadow: var(--shadow-sm);
 }
 
 .sectionHeading {
-  font-size: var(--text-h3);
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: var(--heading-color);
   margin-top: 32px;
   margin-bottom: 12px;
   font-family: var(--font-family-sans);
@@ -37,9 +38,9 @@
 }
 
 .paragraph {
-  margin-bottom: 18px;
-  font-size: var(--text-body);
-  line-height: 1.8;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  line-height: 1.65;
 }
 
 .paragraph:last-child {
@@ -52,8 +53,8 @@
 }
 
 .list li {
-  font-size: var(--text-body);
-  line-height: 1.8;
+  font-size: 0.875rem;
+  line-height: 1.65;
   margin-bottom: 6px;
   color: #475569;
 }
@@ -73,7 +74,7 @@
 
 .highlightBox p {
   margin: 0;
-  font-size: var(--text-body);
+  font-size: 0.875rem;
   color: var(--text-main);
   font-weight: 500;
   line-height: 1.65;
@@ -84,7 +85,7 @@
   width: 100%;
   border-collapse: collapse;
   margin: 16px 0 20px;
-  font-size: var(--text-body);
+  font-size: 0.875rem;
 }
 
 .table th,
@@ -141,7 +142,7 @@
 }
 
 .stepText {
-  font-size: var(--text-body);
+  font-size: 0.875rem;
   color: #475569;
   line-height: 1.7;
 }

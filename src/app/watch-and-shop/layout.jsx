@@ -5,7 +5,7 @@ import { BRAND_SHORT, COLLECTIVE_NAME, pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: `Watch & Shop | ${BRAND_SHORT}`,
   description:
-    `Watch short videos of ${COLLECTIVE_NAME} beadwork and shop handcrafted tribal jewellery instantly.`,
+    `Watch short videos about ${COLLECTIVE_NAME} and our tea collections — shop quality-assured blends instantly.`,
   path: '/watch-and-shop',
 });
 

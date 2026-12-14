@@ -8,9 +8,9 @@ import productStyles from '../products/products.module.css';
 import styles from './settings.module.css';
 
 const DEFAULTS = {
-  brand_name: 'Amakund Producer Company Limited',
-  phone: '9438714921',
-  email: 'amakundproducerorganisation@gmail.com',
+  brand_name: 'Keshariya Tea Co.',
+  phone: '9423590126',
+  email: 'keshariyatea@gmail.com',
   locked: true,
   otp_enabled: false,
   order_sms_enabled: false,

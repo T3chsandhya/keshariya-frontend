@@ -6,7 +6,7 @@ import styles from './faqs.module.css';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import PageHeroBanner from '@/components/PageHeroBanner/PageHeroBanner';
-import { CONTACT } from '@/lib/seo';
+import { BRAND_SHORT, CONTACT, CONTACT_ADDRESS_DISPLAY } from '@/lib/seo';
 
 const faqGroups = [
   {
@@ -33,21 +33,28 @@ const faqGroups = [
         a: 'No. Shipping is free on every order, prepaid or Cash on Delivery, with no minimum order value.',
       },
       {
-        q: 'Where can I visit your shop in person?',
+        q: 'How can I reach customer support?',
         a: (
           <>
-            Come to our shop at {CONTACT.address}.{' '}
-            <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className={styles.faqLink}>
-              Open in Google Maps
+            Email us at{' '}
+            <a href={`mailto:${CONTACT.email}`} className={styles.faqLink}>
+              {CONTACT.email}
             </a>
-            <br />
-            Timings: 10 AM to 7 PM.
-            <br />
-            You can also call us on{' '}
-            <a href={`tel:+${CONTACT.whatsapp}`} className={styles.faqLink}>
-              {CONTACT.phone}
-            </a>
-            .
+            {CONTACT.phone ? (
+              <>
+                {' '}
+                or call / WhatsApp{' '}
+                <a href={`tel:+${CONTACT.whatsapp}`} className={styles.faqLink}>
+                  {CONTACT.phone}
+                </a>
+              </>
+            ) : null}
+            . {CONTACT_ADDRESS_DISPLAY ? `Our address: ${CONTACT_ADDRESS_DISPLAY}. ` : ''}
+            {CONTACT.mapsUrl ? (
+              <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className={styles.faqLink}>
+                View on Google Maps
+              </a>
+            ) : null}
           </>
         ),
       },
@@ -87,7 +94,7 @@ const faqGroups = [
       },
       {
         q: 'Can I exchange a product instead of returning it?',
-        a: 'Yes. Within the 7-day return window you can exchange for a different design or size, subject to stock availability. Contact our support team to start an exchange. If the item you want is unavailable, we will refund you instead.',
+        a: 'Yes. Within the 7-day return window you can exchange for a different pack or blend, subject to stock availability. Contact our support team to start an exchange. If the item you want is unavailable, we will refund you instead.',
       },
     ],
   },
@@ -96,23 +103,23 @@ const faqGroups = [
     items: [
       {
         q: 'What do you sell?',
-        a: 'Handcrafted Bonda tribal beadwork and related accessories — necklaces, bracelets, earrings, and other artisan-made pieces from Malkangiri, Odisha.',
+        a: `Pure, quality-assured tea from ${BRAND_SHORT} — including our signature Governor Tea line, carefully selected blends, and related tea products. No adulteration and no artificial colours.`,
       },
       {
         q: 'Do you deliver across India?',
-        a: 'Yes. We ship to serviceable pin codes across India from Malkangiri, Odisha. Enter your pin code at checkout for delivery estimates.',
+        a: 'Yes. We ship to serviceable pin codes across India. Enter your pin code at checkout for delivery estimates.',
       },
       {
         q: 'Do you accept bulk or wholesale orders?',
         a: `Yes. For bulk orders for retailers, events, or institutions, call or WhatsApp us on ${CONTACT.phone} or email ${CONTACT.email}.`,
       },
       {
-        q: 'Are products handmade?',
-        a: 'Yes. Each piece is crafted by skilled Bonda artisans using traditional techniques. Slight variations in colour and pattern are natural and reflect authentic handwork.',
+        q: 'How is your tea quality assured?',
+        a: 'With over 35 years in the tea business, every blend is evaluated by experienced tea tasters for natural colour, strong aroma, rich taste, and consistent quality — without unnecessary mixing or artificial colours.',
       },
       {
-        q: 'How should I care for bead jewellery?',
-        a: 'Store in a dry place, avoid prolonged water exposure and harsh chemicals, and wipe gently with a soft cloth. Detailed care notes are on each product page where applicable.',
+        q: 'How should I store tea at home?',
+        a: 'Keep packs in a cool, dry place away from strong odours and direct sunlight. Seal opened packs tightly. Brewing tips and storage notes are on each product page where applicable.',
       },
     ],
   },
