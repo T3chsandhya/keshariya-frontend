@@ -94,6 +94,15 @@ export default function CheckoutScreen() {
   const paymentFailed = searchParams.get('payment') === 'failed';
   const failReason = searchParams.get('reason');
 
+  const cartWeightGrams = useMemo(() => {
+    if (!items?.length) return 0;
+    return buildCheckoutItems(items).reduce((sum, row) => {
+      const w = Number(row.variant_info?.weight_grams) || 0;
+      const qty = Number(row.quantity) || 1;
+      return sum + w * qty;
+    }, 0);
+  }, [items]);
+
   useEffect(() => {
     if (!authService.isLoggedIn()) {
       router.replace('/account/login?next=/checkout');
@@ -214,6 +223,7 @@ export default function CheckoutScreen() {
         code: appliedPromo.code,
         subtotal: totalAmount,
         shipping_charge: baseShippingCharge ?? 0,
+        weight_grams: cartWeightGrams,
         phone: digitsOnly(form.mobile),
       })
       .then((data) => {
@@ -228,17 +238,17 @@ export default function CheckoutScreen() {
       .catch(() => {
         if (cancelled) return;
         setAppliedPromo(null);
-        toast.error('Promo code is no longer valid');
+        toast.error('Promocode is no longer valid');
       });
     return () => {
       cancelled = true;
     };
-  }, [totalAmount, baseShippingCharge, form.mobile, appliedPromo?.code]);
+  }, [totalAmount, baseShippingCharge, form.mobile, appliedPromo?.code, cartWeightGrams]);
 
   const handleApplyPromo = async () => {
     const code = promoCode.trim().toUpperCase();
     if (code.length < 2) {
-      toast.error('Enter a promo code');
+      toast.error('Enter a promocode');
       return;
     }
     try {
@@ -247,6 +257,7 @@ export default function CheckoutScreen() {
         code,
         subtotal: totalAmount,
         shipping_charge: baseShippingCharge ?? shippingCharge ?? 0,
+        weight_grams: cartWeightGrams,
         phone: digitsOnly(form.mobile),
       });
       setAppliedPromo(data);
@@ -256,10 +267,10 @@ export default function CheckoutScreen() {
       } else if (typeof data.shipping_charge === 'number') {
         setShippingCharge(data.shipping_charge);
       }
-      toast.success(data.message || 'Promo applied');
+      toast.success(data.message || 'Promocode applied');
     } catch (err) {
       setAppliedPromo(null);
-      toast.error(err.message || 'Invalid promo code');
+      toast.error(err.message || 'Invalid promocode');
     } finally {
       setPromoApplying(false);
     }
@@ -909,18 +920,19 @@ export default function CheckoutScreen() {
                   className={styles.promoToggle}
                   onClick={() => setShowPromoField(true)}
                 >
-                  Enter promo code
+                  Apply promocode
                 </button>
               ) : (
                 <>
                   <div className={styles.promoRow}>
                     <input
                       className={styles.input}
-                      placeholder="Promo code"
+                      placeholder="Promocode"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                       disabled={Boolean(appliedPromo)}
                       autoFocus={showPromoField && !appliedPromo}
+                      aria-label="Promocode"
                     />
                     {appliedPromo ? (
                       <button type="button" className={styles.promoBtn} onClick={handleRemovePromo}>
@@ -929,17 +941,17 @@ export default function CheckoutScreen() {
                     ) : (
                       <button
                         type="button"
-                        className={styles.promoBtn}
+                        className={`${styles.promoBtn} ${styles.promoApplyLink}`}
                         onClick={handleApplyPromo}
                         disabled={promoApplying}
                       >
-                        {promoApplying ? '…' : 'Apply'}
+                        {promoApplying ? '…' : 'Apply promocode'}
                       </button>
                     )}
                   </div>
                   {appliedPromo && (
                     <p className={styles.promoApplied}>
-                      {appliedPromo.message || 'Promo applied'}
+                      {appliedPromo.message || 'Promocode applied'}
                     </p>
                   )}
                 </>

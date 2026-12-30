@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { Pencil, LogOut } from 'lucide-react';
+import { ChevronDown, ChevronRight, LogOut } from 'lucide-react';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import ShopNowButton from '@/components/ShopNowButton';
@@ -59,13 +59,13 @@ export default function AccountScreen() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [savingProfile, setSavingProfile] = useState(false);
-  const [savingAddress, setSavingAddress] = useState(false);
-  const [editingName, setEditingName] = useState(false);
-  const [editingDetails, setEditingDetails] = useState(false);
-  const [editingAddress, setEditingAddress] = useState(false);
+  const [profileEditing, setProfileEditing] = useState(false);
+  const [profileSnapshot, setProfileSnapshot] = useState(null);
   const [form, setForm] = useState(emptyProfile);
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [ordersOpen, setOrdersOpen] = useState(false);
 
   const load = useCallback(async () => {
     if (!authService.isLoggedIn()) {
@@ -115,9 +115,26 @@ export default function AccountScreen() {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
-  const saveProfile = async ({ closeName = false, closeDetails = false } = {}) => {
+  const startProfileEdit = () => {
+    setProfileSnapshot({ ...form });
+    setProfileEditing(true);
+  };
+
+  const cancelProfileEdit = () => {
+    if (profileSnapshot) {
+      setForm(profileSnapshot);
+    }
+    setProfileEditing(false);
+    setProfileSnapshot(null);
+  };
+
+  const saveProfileAll = async () => {
     if (!form.name.trim() || form.name.trim().length < 2) {
       toast.error('Please enter your name');
+      return;
+    }
+    if (form.address_pincode && digitsOnly(form.address_pincode).length !== 6) {
+      toast.error('Please enter a valid 6-digit pincode');
       return;
     }
     try {
@@ -126,25 +143,6 @@ export default function AccountScreen() {
         name: form.name.trim(),
         email: form.email.trim() || '',
         date_of_birth: form.date_of_birth || '',
-      });
-      toast.success('Profile updated');
-      if (closeName) setEditingName(false);
-      if (closeDetails) setEditingDetails(false);
-    } catch (err) {
-      toast.error(err.message || 'Failed to update profile');
-    } finally {
-      setSavingProfile(false);
-    }
-  };
-
-  const saveAddress = async () => {
-    if (form.address_pincode && digitsOnly(form.address_pincode).length !== 6) {
-      toast.error('Please enter a valid 6-digit pincode');
-      return;
-    }
-    try {
-      setSavingAddress(true);
-      await authService.updateProfile({
         address_line1: form.address_line1.trim(),
         address_line2: form.address_line2.trim(),
         address_landmark: form.address_landmark.trim(),
@@ -152,12 +150,13 @@ export default function AccountScreen() {
         address_state: form.address_state.trim(),
         address_pincode: digitsOnly(form.address_pincode),
       });
-      toast.success('Address saved');
-      setEditingAddress(false);
+      toast.success('Profile saved');
+      setProfileEditing(false);
+      setProfileSnapshot(null);
     } catch (err) {
-      toast.error(err.message || 'Failed to save address');
+      toast.error(err.message || 'Failed to save profile');
     } finally {
-      setSavingAddress(false);
+      setSavingProfile(false);
     }
   };
 
@@ -184,292 +183,267 @@ export default function AccountScreen() {
         <div className={styles.inner}>
           <div className={styles.sectionHeader}>
             <h1 className={styles.sectionTitle}>My Account</h1>
-            <p className={styles.sectionSubtitle}>
-              Profile, saved address, and your orders
-            </p>
+            <p className={styles.sectionSubtitle}>Manage your profile and orders</p>
           </div>
 
           {loading ? (
             <p className={styles.loadingText}>Loading your account…</p>
           ) : (
-            <div className={styles.layout}>
-              <div className={styles.formsColumn}>
-                <section className={styles.card}>
-                  <div className={styles.cardHead}>
-                    <h2 className={styles.cardTitle}>Profile</h2>
-                    <button
-                      type="button"
-                      className={styles.iconAction}
-                      onClick={handleSignOut}
-                      aria-label="Sign out"
-                    >
-                      <LogOut size={16} strokeWidth={1.75} />
-                      Sign out
-                    </button>
-                  </div>
+            <div className={styles.accountStack}>
+              <section className={styles.accordion}>
+                <button
+                  type="button"
+                  className={styles.accordionTrigger}
+                  aria-expanded={profileOpen}
+                  onClick={() => setProfileOpen((o) => !o)}
+                >
+                  <span>Profile</span>
+                  <ChevronDown
+                    size={20}
+                    className={profileOpen ? styles.chevronOpen : styles.chevron}
+                    aria-hidden
+                  />
+                </button>
+                {profileOpen ? (
+                  <div className={styles.accordionPanel}>
+                    {!profileEditing ? (
+                      <div className={styles.profilePanelHead}>
+                        <button
+                          type="button"
+                          className={styles.profileEditBtn}
+                          onClick={startProfileEdit}
+                        >
+                          Edit
+                        </button>
+                      </div>
+                    ) : null}
 
-                  <div className={styles.nameRow}>
-                    {editingName ? (
-                      <div className={styles.nameEdit}>
-                        <input
-                          className={styles.input}
-                          value={form.name}
-                          onChange={(e) => updateField('name', e.target.value)}
-                          autoFocus
-                          placeholder="Your name"
-                        />
-                        <div className={styles.inlineActions}>
+                    {!profileEditing ? (
+                      <dl className={styles.metaList}>
+                        <div className={styles.metaRow}>
+                          <dt>Name</dt>
+                          <dd>{form.name || '—'}</dd>
+                        </div>
+                        <div className={styles.metaRow}>
+                          <dt>Mobile</dt>
+                          <dd>+91 {form.phone || '—'}</dd>
+                        </div>
+                        <div className={styles.metaRow}>
+                          <dt>Email</dt>
+                          <dd>{form.email || 'Not added'}</dd>
+                        </div>
+                        <div className={styles.metaRow}>
+                          <dt>Date of birth</dt>
+                          <dd>
+                            {form.date_of_birth
+                              ? formatDate(form.date_of_birth)
+                              : 'Not added'}
+                          </dd>
+                        </div>
+                        <div className={styles.metaRow}>
+                          <dt>Delivery address</dt>
+                          <dd className={styles.metaAddress}>
+                            {addressPreview ? (
+                              <span className={styles.addressBlockInline}>
+                                {addressPreview}
+                              </span>
+                            ) : (
+                              'Not added'
+                            )}
+                          </dd>
+                        </div>
+                      </dl>
+                    ) : (
+                      <div className={styles.editGrid}>
+                        <div className={styles.fieldRow}>
+                          <div className={styles.field}>
+                            <label className={styles.label} htmlFor="acc-name">
+                              Name
+                            </label>
+                            <input
+                              id="acc-name"
+                              className={styles.input}
+                              value={form.name}
+                              onChange={(e) => updateField('name', e.target.value)}
+                              autoFocus
+                              placeholder="Your name"
+                            />
+                          </div>
+                          <div className={styles.field}>
+                            <label className={styles.label} htmlFor="acc-dob">
+                              Date of birth
+                            </label>
+                            <input
+                              id="acc-dob"
+                              type="date"
+                              className={styles.input}
+                              value={form.date_of_birth}
+                              onChange={(e) =>
+                                updateField('date_of_birth', e.target.value)
+                              }
+                            />
+                          </div>
+                        </div>
+                        <div className={styles.fieldRow}>
+                          <div className={styles.field}>
+                            <span className={styles.label}>Mobile</span>
+                            <div className={styles.mobileLocked}>
+                              {form.phone ? `+91 ${form.phone}` : '—'}
+                            </div>
+                          </div>
+                          <div className={styles.field}>
+                            <label className={styles.label} htmlFor="acc-email">
+                              Email
+                            </label>
+                            <input
+                              id="acc-email"
+                              type="email"
+                              className={styles.input}
+                              value={form.email}
+                              onChange={(e) => updateField('email', e.target.value)}
+                              placeholder="you@example.com"
+                            />
+                          </div>
+                        </div>
+                        <p className={styles.editSectionLabel}>Delivery address</p>
+                        <div className={styles.field}>
+                          <label className={styles.label} htmlFor="acc-line1">
+                            Address line 1
+                          </label>
+                          <input
+                            id="acc-line1"
+                            className={styles.input}
+                            value={form.address_line1}
+                            onChange={(e) => updateField('address_line1', e.target.value)}
+                            placeholder="House / street"
+                          />
+                        </div>
+                        <div className={styles.field}>
+                          <label className={styles.label} htmlFor="acc-line2">
+                            Address line 2
+                          </label>
+                          <input
+                            id="acc-line2"
+                            className={styles.input}
+                            value={form.address_line2}
+                            onChange={(e) => updateField('address_line2', e.target.value)}
+                            placeholder="Apartment, floor (optional)"
+                          />
+                        </div>
+                        <div className={styles.fieldRow}>
+                          <div className={styles.field}>
+                            <label className={styles.label} htmlFor="acc-landmark">
+                              Landmark
+                            </label>
+                            <input
+                              id="acc-landmark"
+                              className={styles.input}
+                              value={form.address_landmark}
+                              onChange={(e) =>
+                                updateField('address_landmark', e.target.value)
+                              }
+                              placeholder="Nearby landmark (optional)"
+                            />
+                          </div>
+                          <div className={styles.field}>
+                            <label className={styles.label} htmlFor="acc-city">
+                              City
+                            </label>
+                            <input
+                              id="acc-city"
+                              className={styles.input}
+                              value={form.address_city}
+                              onChange={(e) => updateField('address_city', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className={styles.fieldRow}>
+                          <div className={styles.field}>
+                            <label className={styles.label} htmlFor="acc-state">
+                              State
+                            </label>
+                            <select
+                              id="acc-state"
+                              className={styles.input}
+                              value={form.address_state}
+                              onChange={(e) =>
+                                updateField('address_state', e.target.value)
+                              }
+                            >
+                              <option value="">Select state</option>
+                              {INDIAN_STATES.map((state) => (
+                                <option key={state} value={state}>
+                                  {state}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className={styles.field}>
+                            <label className={styles.label} htmlFor="acc-pin">
+                              Pincode
+                            </label>
+                            <input
+                              id="acc-pin"
+                              className={styles.input}
+                              value={form.address_pincode}
+                              onChange={(e) =>
+                                updateField(
+                                  'address_pincode',
+                                  digitsOnly(e.target.value).slice(0, 6)
+                                )
+                              }
+                              inputMode="numeric"
+                              placeholder="6-digit pincode"
+                            />
+                          </div>
+                        </div>
+                        <div className={styles.profileSaveRow}>
                           <button
                             type="button"
                             className={styles.primaryBtn}
                             disabled={savingProfile}
-                            onClick={() => saveProfile({ closeName: true })}
+                            onClick={saveProfileAll}
                           >
                             {savingProfile ? 'Saving…' : 'Save'}
                           </button>
                           <button
                             type="button"
                             className={styles.textBtn}
-                            onClick={() => setEditingName(false)}
+                            onClick={cancelProfileEdit}
+                            disabled={savingProfile}
                           >
                             Cancel
                           </button>
                         </div>
                       </div>
-                    ) : (
-                      <>
-                        <h3 className={styles.displayName}>
-                          {form.name || 'Add your name'}
-                        </h3>
-                        <button
-                          type="button"
-                          className={styles.editIconBtn}
-                          aria-label="Edit name"
-                          onClick={() => setEditingName(true)}
-                        >
-                          <Pencil size={16} strokeWidth={1.75} />
-                        </button>
-                      </>
                     )}
                   </div>
+                ) : null}
+              </section>
 
-                  <dl className={styles.metaList}>
-                    <div className={styles.metaRow}>
-                      <dt>Mobile</dt>
-                      <dd>+91 {form.phone || '—'}</dd>
-                    </div>
-                    <div className={styles.metaRow}>
-                      <dt>Email</dt>
-                      <dd>{form.email || 'Not added'}</dd>
-                    </div>
-                    <div className={styles.metaRow}>
-                      <dt>Date of birth</dt>
-                      <dd>
-                        {form.date_of_birth
-                          ? formatDate(form.date_of_birth)
-                          : 'Not added'}
-                      </dd>
-                    </div>
-                  </dl>
+              <section className={styles.accordion}>
+                <Link href="/account/distributor" className={styles.accordionNav}>
+                  <span>Apply as distributor</span>
+                  <ChevronRight size={20} aria-hidden />
+                </Link>
+              </section>
 
-                  {editingDetails ? (
-                    <div className={styles.editGrid}>
-                      <div className={styles.field}>
-                        <label className={styles.label} htmlFor="acc-email">
-                          Email
-                        </label>
-                        <input
-                          id="acc-email"
-                          type="email"
-                          className={styles.input}
-                          value={form.email}
-                          onChange={(e) => updateField('email', e.target.value)}
-                          placeholder="you@example.com"
-                        />
-                      </div>
-                      <div className={styles.field}>
-                        <label className={styles.label} htmlFor="acc-dob">
-                          Date of birth
-                        </label>
-                        <input
-                          id="acc-dob"
-                          type="date"
-                          className={styles.input}
-                          value={form.date_of_birth}
-                          onChange={(e) => updateField('date_of_birth', e.target.value)}
-                        />
-                      </div>
-                      <div className={styles.inlineActions}>
-                        <button
-                          type="button"
-                          className={styles.primaryBtn}
-                          disabled={savingProfile}
-                          onClick={() => saveProfile({ closeDetails: true })}
-                        >
-                          {savingProfile ? 'Saving…' : 'Save details'}
-                        </button>
-                        <button
-                          type="button"
-                          className={styles.textBtn}
-                          onClick={() => setEditingDetails(false)}
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      className={styles.secondaryBtn}
-                      onClick={() => setEditingDetails(true)}
-                    >
-                      Edit email &amp; date of birth
-                    </button>
-                  )}
-                </section>
-
-                <section className={styles.card}>
-                  <div className={styles.cardHead}>
-                    <h2 className={styles.cardTitle}>Delivery address</h2>
-                    {!editingAddress && (
-                      <button
-                        type="button"
-                        className={styles.editIconBtn}
-                        aria-label="Edit address"
-                        onClick={() => setEditingAddress(true)}
-                      >
-                        <Pencil size={16} strokeWidth={1.75} />
-                      </button>
-                    )}
-                  </div>
-                  <p className={styles.cardHint}>
-                    Saved here for faster checkout. Placing an order also updates this
-                    address.
-                  </p>
-
-                  {editingAddress ? (
-                    <div className={styles.editGrid}>
-                      <div className={styles.field}>
-                        <label className={styles.label} htmlFor="acc-line1">
-                          Address line 1
-                        </label>
-                        <input
-                          id="acc-line1"
-                          className={styles.input}
-                          value={form.address_line1}
-                          onChange={(e) => updateField('address_line1', e.target.value)}
-                          placeholder="House / street"
-                        />
-                      </div>
-                      <div className={styles.field}>
-                        <label className={styles.label} htmlFor="acc-line2">
-                          Address line 2
-                        </label>
-                        <input
-                          id="acc-line2"
-                          className={styles.input}
-                          value={form.address_line2}
-                          onChange={(e) => updateField('address_line2', e.target.value)}
-                          placeholder="Apartment, floor (optional)"
-                        />
-                      </div>
-                      <div className={styles.field}>
-                        <label className={styles.label} htmlFor="acc-landmark">
-                          Landmark
-                        </label>
-                        <input
-                          id="acc-landmark"
-                          className={styles.input}
-                          value={form.address_landmark}
-                          onChange={(e) =>
-                            updateField('address_landmark', e.target.value)
-                          }
-                          placeholder="Nearby landmark (optional)"
-                        />
-                      </div>
-                      <div className={styles.fieldRow}>
-                        <div className={styles.field}>
-                          <label className={styles.label} htmlFor="acc-city">
-                            City
-                          </label>
-                          <input
-                            id="acc-city"
-                            className={styles.input}
-                            value={form.address_city}
-                            onChange={(e) => updateField('address_city', e.target.value)}
-                          />
-                        </div>
-                        <div className={styles.field}>
-                          <label className={styles.label} htmlFor="acc-state">
-                            State
-                          </label>
-                          <select
-                            id="acc-state"
-                            className={styles.input}
-                            value={form.address_state}
-                            onChange={(e) =>
-                              updateField('address_state', e.target.value)
-                            }
-                          >
-                            <option value="">Select state</option>
-                            {INDIAN_STATES.map((state) => (
-                              <option key={state} value={state}>
-                                {state}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-                      <div className={styles.field}>
-                        <label className={styles.label} htmlFor="acc-pin">
-                          Pincode
-                        </label>
-                        <input
-                          id="acc-pin"
-                          className={styles.input}
-                          value={form.address_pincode}
-                          onChange={(e) =>
-                            updateField(
-                              'address_pincode',
-                              digitsOnly(e.target.value).slice(0, 6)
-                            )
-                          }
-                          inputMode="numeric"
-                          placeholder="6-digit pincode"
-                        />
-                      </div>
-                      <div className={styles.inlineActions}>
-                        <button
-                          type="button"
-                          className={styles.primaryBtn}
-                          disabled={savingAddress}
-                          onClick={saveAddress}
-                        >
-                          {savingAddress ? 'Saving…' : 'Save address'}
-                        </button>
-                        <button
-                          type="button"
-                          className={styles.textBtn}
-                          onClick={() => setEditingAddress(false)}
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </div>
-                  ) : addressPreview ? (
-                    <p className={styles.addressBlock}>{addressPreview}</p>
-                  ) : (
-                    <p className={styles.emptyHint}>No address saved yet.</p>
-                  )}
-                </section>
-              </div>
-
-              <aside className={styles.ordersColumn}>
-                <section className={styles.card}>
-                  <div className={styles.cardHead}>
-                    <h2 className={styles.cardTitle}>My orders</h2>
-                  </div>
-
+              <section className={styles.accordion}>
+                <button
+                  type="button"
+                  className={styles.accordionTrigger}
+                  aria-expanded={ordersOpen}
+                  onClick={() => setOrdersOpen((o) => !o)}
+                >
+                  <span>My orders</span>
+                  <ChevronDown
+                    size={20}
+                    className={ordersOpen ? styles.chevronOpen : styles.chevron}
+                    aria-hidden
+                  />
+                </button>
+                {ordersOpen ? (
+                  <div className={styles.accordionPanel}>
                   {ordersLoading ? (
                     <p className={styles.emptyHint}>Loading orders…</p>
                   ) : orders.length === 0 ? (
@@ -572,14 +546,23 @@ export default function AccountScreen() {
                       })}
                     </ul>
                   )}
-                </section>
+                  <div className={styles.panelFooter}>
+                    <Link href="/shop" className={styles.secondaryBtn}>
+                      Continue shopping
+                    </Link>
+                  </div>
+                  </div>
+                ) : null}
+              </section>
 
-                <div className={styles.sideActions}>
-                  <Link href="/shop" className={styles.secondaryBtn}>
-                    Continue shopping
-                  </Link>
-                </div>
-              </aside>
+              <button
+                type="button"
+                className={styles.logoutBtn}
+                onClick={handleSignOut}
+              >
+                <LogOut size={18} strokeWidth={1.75} />
+                Log out
+              </button>
             </div>
           )}
         </div>

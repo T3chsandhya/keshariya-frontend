@@ -238,6 +238,30 @@ export const adminService = {
     return apiClient.delete(`/promocodes/${id}`);
   },
 
+  async getDistributorSettings() {
+    return apiClient.get('/distributors/admin/settings');
+  },
+
+  async updateDistributorSettings(data) {
+    return apiClient.put('/distributors/admin/settings', data);
+  },
+
+  async getDistributors() {
+    return apiClient.get('/distributors/admin/list');
+  },
+
+  async getDistributorSettlements(distributorId) {
+    return apiClient.get(`/distributors/admin/${distributorId}/settlements`);
+  },
+
+  async getDistributorEarnings(distributorId) {
+    return apiClient.get(`/distributors/admin/${distributorId}/earnings`);
+  },
+
+  async settleDistributor(distributorId) {
+    return apiClient.post('/distributors/admin/settle', { distributor_id: distributorId });
+  },
+
   // Shipping zones
   async getShippingZones() {
     return apiClient.get('/shipping-zones/admin/all');

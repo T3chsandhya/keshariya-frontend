@@ -1,0 +1,237 @@
+.page {
+  min-height: 60vh;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--color-bg-soft, #f8f6f3);
+}
+
+.inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #5c5348);
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.heroIcon {
+  color: var(--color-brand, #2d5a27);
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--color-text, #1a1612);
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-text-muted, #5c5348);
+  line-height: 1.55;
+}
+
+.muted {
+  text-align: center;
+  color: var(--color-text-muted, #5c5348);
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+}
+
+.desc {
+  margin: 0 0 1rem;
+  line-height: 1.55;
+  color: var(--color-text-muted, #5c5348);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #e8f3e6;
+  color: var(--color-brand, #2d5a27);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.primaryBtn {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-brand, #2d5a27);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryBtn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.codeCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+  text-align: center;
+}
+
+.codeLabel {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #5c5348);
+  margin-bottom: 0.5rem;
+}
+
+.codeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px dashed #c9bfb0;
+  border-radius: 10px;
+  background: #faf8f5;
+  cursor: pointer;
+  font: inherit;
+}
+
+.code {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-brand, #2d5a27);
+}
+
+.copyHint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #5c5348);
+  width: 100%;
+}
+
+.codeDescription {
+  margin: 0.85rem 0 0;
+  padding: 0 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-muted, #5c5348);
+  text-align: left;
+}
+
+.offHint {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #5c5348);
+}
+
+.shareBtn {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-brand, #2d5a27);
+  background: transparent;
+  color: var(--color-brand, #2d5a27);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 520px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #5c5348);
+  margin-bottom: 0.35rem;
+}
+
+.statValue {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text, #1a1612);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: #fff;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+}
+
+.stepNum {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-brand, #2d5a27);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.step p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #5c5348);
+  line-height: 1.45;
+}
