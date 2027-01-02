@@ -97,7 +97,7 @@ export default function CheckoutScreen() {
   const cartWeightGrams = useMemo(() => {
     if (!items?.length) return 0;
     return buildCheckoutItems(items).reduce((sum, row) => {
-      const w = Number(row.variant_info?.weight_grams) || 0;
+      const w = Number(row.weight_grams) || 0;
       const qty = Number(row.quantity) || 1;
       return sum + w * qty;
     }, 0);
@@ -180,6 +180,8 @@ export default function CheckoutScreen() {
         state: form.state || undefined,
         pincode: pin.length === 6 ? pin : undefined,
         payment_method: paymentMethod === 'cod' ? 'cod' : 'prepaid',
+        weight_grams: cartWeightGrams,
+        items: buildCheckoutItems(items),
       });
       setShippingCharge(
         Number(
@@ -201,7 +203,7 @@ export default function CheckoutScreen() {
     } finally {
       setShippingLoading(false);
     }
-  }, [hydrated, items.length, form.pincode, form.state, totalAmount, paymentMethod]);
+  }, [hydrated, items, form.pincode, form.state, totalAmount, paymentMethod, cartWeightGrams]);
 
   useEffect(() => {
     if (!appliedPromo) return;

@@ -14,6 +14,12 @@ const emptyForm = {
   states: [],
   prepaid_rate: '49',
   cod_rate: '59',
+  charge_type: 'per_order',
+  weight_divider_grams: '',
+  prepaid_rate_below: '',
+  cod_rate_below: '',
+  prepaid_rate_above: '',
+  cod_rate_above: '',
   free_shipping_threshold: '',
   is_active: true,
   position: '0',
@@ -23,6 +29,64 @@ function formatInr(value) {
   const num = Number(value);
   if (Number.isNaN(num)) return '—';
   return `₹${num.toLocaleString('en-IN')}`;
+}
+
+const CHARGE_TYPES = [
+  {
+    value: 'per_order',
+    label: 'Per order',
+    hint: 'One flat charge whatever the weight. ₹20 on a 4 kg order = ₹20.',
+  },
+  {
+    value: 'per_kg',
+    label: 'Per kg',
+    hint: 'Charge × weight, part kg rounded up. ₹20 on a 4 kg order = ₹80.',
+  },
+];
+
+// Backend default when a zone leaves "Free shipping above" blank
+const DEFAULT_FREE_ABOVE = 999;
+
+const NOT_USED_NOTE = 'Not used while a weight divider is set.';
+
+const toText = (value) => (value != null ? String(value) : '');
+
+// The four prices that replace the normal charges once a weight divider is set
+const dividerPrices = (grams) => [
+  {
+    side: 'below',
+    title: `Below ${grams} g`,
+    fields: [
+      { key: 'prepaid_rate_below', label: 'Prepaid' },
+      { key: 'cod_rate_below', label: 'COD' },
+    ],
+  },
+  {
+    side: 'above',
+    title: `${grams} g and above`,
+    fields: [
+      { key: 'prepaid_rate_above', label: 'Prepaid' },
+      { key: 'cod_rate_above', label: 'COD' },
+    ],
+  },
+];
+
+function RateCell({ base, below, above, zone }) {
+  const unit = zone.charge_type === 'per_kg' ? ' / kg' : '';
+  const divider = zone.weight_divider_grams;
+  if (!divider) return <>{formatInr(base)}{unit}</>;
+  return (
+    <>
+      <div>
+        {formatInr(below)}
+        {unit} <span className={styles.rateNote}>below {divider} g</span>
+      </div>
+      <div>
+        {formatInr(above)}
+        {unit} <span className={styles.rateNote}>{divider} g and above</span>
+      </div>
+    </>
+  );
 }
 
 export default function ShippingPage() {
@@ -79,8 +143,13 @@ export default function ShippingPage() {
       states: Array.isArray(zone.states) ? [...zone.states] : [],
       prepaid_rate: String(zone.prepaid_rate ?? zone.rate ?? 49),
       cod_rate: String(zone.cod_rate ?? zone.prepaid_rate ?? zone.rate ?? 49),
-      free_shipping_threshold:
-        zone.free_shipping_threshold != null ? String(zone.free_shipping_threshold) : '',
+      charge_type: zone.charge_type || 'per_order',
+      weight_divider_grams: toText(zone.weight_divider_grams),
+      prepaid_rate_below: toText(zone.prepaid_rate_below),
+      cod_rate_below: toText(zone.cod_rate_below),
+      prepaid_rate_above: toText(zone.prepaid_rate_above),
+      cod_rate_above: toText(zone.cod_rate_above),
+      free_shipping_threshold: toText(zone.free_shipping_threshold),
       is_active: Boolean(zone.is_active),
       position: String(zone.position ?? 0),
     });
@@ -88,19 +157,47 @@ export default function ShippingPage() {
   };
 
   const buildPayload = () => {
-    const prepaid = Number(form.prepaid_rate);
-    const cod = Number(form.cod_rate);
+    const readCharge = (key, message) => {
+      const value = Number(form[key]);
+      if (form[key].trim() === '' || Number.isNaN(value) || value < 0) {
+        throw new Error(message);
+      }
+      return value;
+    };
+
     if (!form.name.trim()) {
       throw new Error('Zone name is required');
     }
-    if (Number.isNaN(prepaid) || prepaid < 0) {
-      throw new Error('Enter a valid prepaid shipping charge');
-    }
-    if (Number.isNaN(cod) || cod < 0) {
-      throw new Error('Enter a valid COD shipping charge');
-    }
     if (!form.is_all_india && form.states.length === 0) {
       throw new Error('Select at least one state, or enable All over India');
+    }
+
+    const hasDivider = form.weight_divider_grams.trim() !== '';
+    const divider = Number(form.weight_divider_grams);
+    const dividerRates = {
+      prepaid_rate_below: null,
+      cod_rate_below: null,
+      prepaid_rate_above: null,
+      cod_rate_above: null,
+    };
+    let prepaid;
+    let cod;
+    if (hasDivider) {
+      if (Number.isNaN(divider) || divider <= 0) {
+        throw new Error('Weight divider must be more than 0 grams');
+      }
+      dividerPrices(divider).forEach(({ title, fields }) => {
+        fields.forEach(({ key, label }) => {
+          dividerRates[key] = readCharge(key, `Enter the ${label} charge for "${title}"`);
+        });
+      });
+      // Greyed out and unused, but kept so they come back if the divider is removed
+      prepaid =
+        form.prepaid_rate === '' ? dividerRates.prepaid_rate_below : Number(form.prepaid_rate);
+      cod = form.cod_rate === '' ? dividerRates.cod_rate_below : Number(form.cod_rate);
+    } else {
+      prepaid = readCharge('prepaid_rate', 'Enter a valid prepaid shipping charge');
+      cod = readCharge('cod_rate', 'Enter a valid COD shipping charge');
     }
 
     return {
@@ -110,6 +207,9 @@ export default function ShippingPage() {
       prepaid_rate: prepaid,
       cod_rate: cod,
       rate: prepaid,
+      charge_type: form.charge_type,
+      weight_divider_grams: hasDivider ? divider : null,
+      ...dividerRates,
       free_shipping_threshold: form.free_shipping_threshold
         ? Number(form.free_shipping_threshold)
         : null,
@@ -164,6 +264,9 @@ export default function ShippingPage() {
       setDeleting(false);
     }
   };
+
+  const rateUnit = form.charge_type === 'per_kg' ? '₹ per kg' : '₹ per order';
+  const dividerGrams = Number(form.weight_divider_grams) > 0 ? form.weight_divider_grams : '';
 
   return (
     <div className={productStyles.container}>
@@ -236,42 +339,135 @@ export default function ShippingPage() {
           </>
         )}
 
+        <fieldset className={styles.chargeTypes}>
+          <legend className={productStyles.formLabel}>Charge shipping</legend>
+          {CHARGE_TYPES.map((type) => (
+            <label
+              key={type.value}
+              className={`${styles.chargeType} ${
+                form.charge_type === type.value ? styles.chargeTypeActive : ''
+              }`}
+            >
+              <input
+                type="radio"
+                name="charge_type"
+                value={type.value}
+                checked={form.charge_type === type.value}
+                onChange={() => updateForm('charge_type', type.value)}
+              />
+              <span>
+                <strong>{type.label}</strong>
+                <small>{type.hint}</small>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+
         <div className={productStyles.formRow} style={{ marginTop: 16 }}>
           <div className={productStyles.formGroup}>
-            <label className={productStyles.formLabel}>Prepaid shipping charge (₹)</label>
+            <label className={productStyles.formLabel} htmlFor="sz-prepaid">
+              Prepaid charge ({rateUnit})
+            </label>
             <input
-              className={productStyles.formInput}
+              id="sz-prepaid"
+              className={`${productStyles.formInput} ${styles.rateInput}`}
               type="number"
               min="0"
               step="1"
               value={form.prepaid_rate}
               onChange={(e) => updateForm('prepaid_rate', e.target.value)}
+              disabled={Boolean(dividerGrams)}
               required
             />
+            {dividerGrams && <small className={styles.fieldNote}>{NOT_USED_NOTE}</small>}
           </div>
           <div className={productStyles.formGroup}>
-            <label className={productStyles.formLabel}>COD shipping charge (₹)</label>
+            <label className={productStyles.formLabel} htmlFor="sz-cod">
+              COD charge ({rateUnit})
+            </label>
             <input
-              className={productStyles.formInput}
+              id="sz-cod"
+              className={`${productStyles.formInput} ${styles.rateInput}`}
               type="number"
               min="0"
               step="1"
               value={form.cod_rate}
               onChange={(e) => updateForm('cod_rate', e.target.value)}
+              disabled={Boolean(dividerGrams)}
               required
             />
+            {dividerGrams && <small className={styles.fieldNote}>{NOT_USED_NOTE}</small>}
           </div>
+        </div>
+
+        <div className={productStyles.formRow}>
           <div className={productStyles.formGroup}>
-            <label className={productStyles.formLabel}>Free shipping above (₹)</label>
+            <label className={productStyles.formLabel} htmlFor="sz-divider">
+              Weight divider (grams)
+            </label>
             <input
+              id="sz-divider"
+              className={productStyles.formInput}
+              type="number"
+              min="1"
+              step="1"
+              value={form.weight_divider_grams}
+              onChange={(e) => updateForm('weight_divider_grams', e.target.value)}
+              placeholder="e.g. 1001"
+            />
+            <small className={styles.fieldNote}>
+              Optional. Sets different charges for lighter and heavier orders. Leave blank to
+              use the charges above for every order.
+            </small>
+          </div>
+        </div>
+
+        {dividerGrams && (
+          <div className={styles.dividerPrices}>
+            {dividerPrices(dividerGrams).map(({ side, title, fields }) => (
+              <fieldset key={side} className={styles.dividerSide}>
+                <legend className={styles.dividerTitle}>{title}</legend>
+                {fields.map(({ key, label }) => (
+                  <div key={key} className={productStyles.formGroup}>
+                    <label className={productStyles.formLabel} htmlFor={`sz-${key}`}>
+                      {label} ({rateUnit})
+                    </label>
+                    <input
+                      id={`sz-${key}`}
+                      className={productStyles.formInput}
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={form[key]}
+                      onChange={(e) => updateForm(key, e.target.value)}
+                      required
+                    />
+                  </div>
+                ))}
+              </fieldset>
+            ))}
+          </div>
+        )}
+
+        <div className={productStyles.formRow}>
+          <div className={productStyles.formGroup}>
+            <label className={productStyles.formLabel} htmlFor="sz-free-above">
+              Free shipping above (₹ order value)
+            </label>
+            <input
+              id="sz-free-above"
               className={productStyles.formInput}
               type="number"
               min="0"
               step="1"
               value={form.free_shipping_threshold}
               onChange={(e) => updateForm('free_shipping_threshold', e.target.value)}
-              placeholder="Optional"
+              placeholder={`Blank = ${DEFAULT_FREE_ABOVE}`}
             />
+            <small className={styles.fieldNote}>
+              Blank uses ₹{DEFAULT_FREE_ABOVE}. Enter 0 to always charge shipping, even on large
+              orders.
+            </small>
           </div>
         </div>
 
@@ -323,6 +519,7 @@ export default function ShippingPage() {
                 <tr>
                   <th className={productStyles.th}>Zone</th>
                   <th className={productStyles.th}>Coverage</th>
+                  <th className={productStyles.th}>Charged</th>
                   <th className={productStyles.th}>Prepaid</th>
                   <th className={productStyles.th}>COD</th>
                   <th className={productStyles.th}>Free above</th>
@@ -344,15 +541,28 @@ export default function ShippingPage() {
                       </div>
                     </td>
                     <td className={`${productStyles.td} ${styles.rateCell}`}>
-                      {formatInr(zone.prepaid_rate ?? zone.rate)}
+                      {zone.charge_type === 'per_kg' ? 'Per kg' : 'Per order'}
                     </td>
                     <td className={`${productStyles.td} ${styles.rateCell}`}>
-                      {formatInr(zone.cod_rate ?? zone.prepaid_rate ?? zone.rate)}
+                      <RateCell
+                        zone={zone}
+                        base={zone.prepaid_rate ?? zone.rate}
+                        below={zone.prepaid_rate_below}
+                        above={zone.prepaid_rate_above}
+                      />
+                    </td>
+                    <td className={`${productStyles.td} ${styles.rateCell}`}>
+                      <RateCell
+                        zone={zone}
+                        base={zone.cod_rate ?? zone.prepaid_rate ?? zone.rate}
+                        below={zone.cod_rate_below}
+                        above={zone.cod_rate_above}
+                      />
                     </td>
                     <td className={productStyles.td}>
-                      {zone.free_shipping_threshold != null
-                        ? formatInr(zone.free_shipping_threshold)
-                        : '—'}
+                      {zone.free_shipping_threshold === 0
+                        ? 'Never'
+                        : formatInr(zone.free_shipping_threshold ?? DEFAULT_FREE_ABOVE)}
                     </td>
                     <td className={productStyles.td}>
                       <button

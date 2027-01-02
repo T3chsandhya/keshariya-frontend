@@ -115,6 +115,8 @@ export function buildCheckoutItems(cartItems) {
       price: Number(item.price) || 0,
       quantity: Number(item.quantity) || 1,
       image: item.image || null,
+      // Products without variants have no variant_info to carry their weight
+      weight_grams: Number(weight) || null,
       variant_info,
     };
   });
